@@ -2,6 +2,10 @@
 
 http://odroid.com/dokuwiki/doku.php?id=en:xu4_cloudshell2:software_settings
 
+software guide 
+
+https://wiki.odroid.com/accessory/add-on_boards/xu4_cloudshell2/software_settings
+
 the official source
 
 https://wiki.odroid.com/accessory/add-on_boards/xu4_cloudshell2/xu4_cloudshell2
