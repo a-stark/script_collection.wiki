@@ -1,3 +1,26 @@
 # Setup the Odroid system
 
 http://odroid.com/dokuwiki/doku.php?id=en:xu4_cloudshell2:software_settings
+
+## The cloudshell2 fan
+
+source code:
+https://code.launchpad.net/~kyle1117/+junk/cloudshell2-fan
+
+
+## The LCD panel
+
+configure HDMI and LCD panel to have display at the same time.
+https://forum.odroid.com/viewtopic.php?f=93&t=15666
+
+Github old source
+https://github.com/mdrjr/cloudshell_lcd
+
+operating LCD under cloudshell
+https://forum.odroid.com/viewtopic.php?f=146&t=26311&start=50
+
+switch between LCD and monitor screen
+https://forum.odroid.com/viewtopic.php?f=95&t=26841#p188974
+
+software steps for working LCD:
+https://forum.odroid.com/viewtopic.php?f=147&t=27605&p=195896#p195895
