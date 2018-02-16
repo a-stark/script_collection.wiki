@@ -15,6 +15,10 @@ https://wiki.odroid.com/accessory/add-on_boards/xu4_cloudshell2/xu4_cloudshell2
 source code:
 https://code.launchpad.net/~kyle1117/+junk/cloudshell2-fan
 
+another fan control
+
+https://github.com/crazyquark/xu4-cloudshell2-fancontrol/blob/master/cloudshell-lcd
+
 
 ## The LCD panel
 
