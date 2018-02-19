@@ -36,3 +36,7 @@ https://forum.odroid.com/viewtopic.php?f=95&t=26841#p188974
 
 software steps for working LCD:
 https://forum.odroid.com/viewtopic.php?f=147&t=27605&p=195896#p195895
+
+# Seafile installation under Ubuntu 16.04
+
+https://blog.yumdap.net/seafile-mit-nginx-unter-ubuntu-einsetzen/
