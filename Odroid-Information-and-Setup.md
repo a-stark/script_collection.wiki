@@ -40,3 +40,9 @@ https://forum.odroid.com/viewtopic.php?f=147&t=27605&p=195896#p195895
 # Seafile installation under Ubuntu 16.04
 
 https://blog.yumdap.net/seafile-mit-nginx-unter-ubuntu-einsetzen/
+
+There is a nice tutorial from linodo but I some configuration option are not favourable (e.g. admin seafile user). Still a nice collection and guideline with lots of links to other tutorials.
+
+https://linode.com/docs/applications/cloud-storage/install-seafile-with-nginx-on-ubuntu-1604/
+
+https://linode.com/docs/applications/cloud-storage/install-seafile-with-nginx-on-ubuntu-1604/  
