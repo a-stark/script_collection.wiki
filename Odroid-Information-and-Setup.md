@@ -49,6 +49,20 @@ https://forum.odroid.com/viewtopic.php?f=147&t=27605&p=195896#p195895
 There are four data storage modes on the CloudShell2: RAID 0, RAID 1, SPAN and PM. This means that the hard disks will be detected separately in PM mode.
 To select the RAID mode, set the RAID Mode DIP Switch to the setting that you want, then apply power while pressing the RAID Setup Key button until booting is complete. 
 
+## Set timezone/locale data
+
+https://wiki.odroid.com/odroid-xu4/software/ubuntu_nas/01_basic_settings#set_timezonelocale_data
+
+# Samba
+
+https://wiki.odroid.com/odroid-xu4/software/ubuntu_nas/03_nas_services#samba
+
+# Sabre/Dav
+
+Own service for calender and contacts.
+
+https://www.datamate.org/blog/eigener-caldav-server-mit-sabredav/
+
 
 # Seafile installation under Ubuntu 16.04
 
@@ -59,3 +73,11 @@ There is a nice tutorial from linodo but I some configuration option are not fav
 https://linode.com/docs/applications/cloud-storage/install-seafile-with-nginx-on-ubuntu-1604/
 
 https://linode.com/docs/applications/cloud-storage/install-seafile-with-nginx-on-ubuntu-1604/  
+
+# OpenVPN configuration
+
+https://wiki.odroid.com/odroid-xu4/software/ubuntu_nas/03_nas_services#build_a_ca_certificate_authority
+
+# Install Certbot - Let's Encrypt
+
+https://wiki.odroid.com/odroid-xu4/software/ubuntu_nas/05_ssl
