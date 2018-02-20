@@ -10,6 +10,11 @@ the official source
 
 https://wiki.odroid.com/accessory/add-on_boards/xu4_cloudshell2/xu4_cloudshell2
 
+A very general guide to get a lot of nice services on the odroid xu4 can be found here:
+
+https://wiki.odroid.com/odroid-xu4/software/ubuntu_nas/03_nas_services
+
+
 ## The cloudshell2 fan
 
 source code:
