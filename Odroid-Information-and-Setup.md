@@ -154,7 +154,50 @@ Now reboot (`sudo reboot`) and check whether automount is working correctly.
 
 ## Set timezone/locale data
 
-https://wiki.odroid.com/odroid-xu4/software/ubuntu_nas/01_basic_settings#set_timezonelocale_data
+To set the [local timezone](https://wiki.odroid.com/odroid-xu4/software/ubuntu_nas/01_basic_settings#set_timezonelocale_data) type
+
+```bash
+sudo dpkg-reconfigure tzdata
+```
+
+Now, set the [language specification](https://wiki.odroid.com/odroid-xu4/software/ubuntu_nas/01_basic_settings#set_timezonelocale_data) to US english encoded in UTF-8
+
+```bash
+sudo locale-gen "en_US.UTF-8"
+sudo update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
+sudo dpkg-reconfigure locales
+```
+
+# Webserver - Building a LEMP stack (Linux, NGINX, MariaDB, PHP)
+
+We will use the latest version of all the [LEMP components](https://wiki.odroid.com/odroid-xu4/software/building_webserver#build_a_lemp_stack_linux_nginx_mariadb_php).
+Therefore we will add the release repositories to aplitude.
+
+## PHP
+
+To install PHP, you should add a repository for PHP in advance. And you can install latest PHP for ARM, version 7.1 or above.
+
+```bash
+sudo add-apt-repository ppa:ondrej/php
+sudo apt-get update && sudo apt-get install php7.1-fpm
+```
+
+Once the installation is done, you should change timezone specified in a setting file of PHP.
+
+```bash
+sudo nano /etc/php/7.1/fpm/php.ini
+```
+Find ["data.timezone"](http://php.net/manual/de/timezones.europe.php) and change it to your location, i.e. to 
+
+```php
+date.timezone = 'Europe/Berlin'`
+```
+It may be commented out by default.
+
+## NGINX
+
+To install Nginx, you should add a repository for Nginx in advance. And you can install latest Nginx for ARM, version 1.12 or above. The branch from 'ondrej' follows latest NGINX Stable packages compiled against OpenSSL 1.0.2 for HTTP/2 support with ALPN.
+
 
 # Samba
 
