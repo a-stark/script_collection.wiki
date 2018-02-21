@@ -10,11 +10,6 @@ the official source
 
 https://wiki.odroid.com/accessory/add-on_boards/xu4_cloudshell2/xu4_cloudshell2
 
-A very general guide to get a lot of nice services on the odroid xu4 can be found here:
-
-https://wiki.odroid.com/odroid-xu4/software/ubuntu_nas/03_nas_services
-
-
 ## The cloudshell2 fan
 
 source code:
@@ -48,6 +43,114 @@ https://forum.odroid.com/viewtopic.php?f=147&t=27605&p=195896#p195895
 
 There are four data storage modes on the CloudShell2: RAID 0, RAID 1, SPAN and PM. This means that the hard disks will be detected separately in PM mode.
 To select the RAID mode, set the RAID Mode DIP Switch to the setting that you want, then apply power while pressing the RAID Setup Key button until booting is complete. 
+
+If the system does not detect the two harddrives as one: <br />
+It seems that if the disks were started in the PM Mode (which is default upon delivery), then PC has to be switched off, the USB connection has to be removed (unplug USB) and then PC has to be rebooted again. Check that no (external) hardwares at `/dev/sda` or `/dev/sdb` are present in 
+
+```bash
+sudo fdisk -l
+```
+
+Shutdown system again (`sudo shutdown now`) then apply power while pressing the RAID Setup Key button until booting is complete. Now it should work again.
+
+### Choose partition table format
+
+It will be assumed that the hdd is situated at `/dev/sda`. Open partition tool
+
+```bash
+sudo fdisk /dev/sda
+```
+
+Show the commands (m), <br />
+create a new empty GPT partition table (g), <br />
+add a new partition (n), <br />
+choose partition number as default, <br />
+choose first sector as default, <br />
+choose last sector as default, <br />
+verify the created partition table (v), <br />
+and write the new partition and exit (w)
+
+A reboot of the system applies the changes
+
+```bash
+sudo reboot
+```
+
+For larger hdd (about 4TB and above) the [GPT partition table](https://www.linux.com/learn/using-new-guid-partition-table-linux-goodbye-ancient-mbr) is recommended.  
+
+### Format with ext4
+
+The new partition table should be situated normally at `/dev/sda1`, therefore format it with ext4
+
+```bash
+sudo mkfs.ext4 /dev/sda1
+```
+
+### Mount hdd upon boot of the system
+
+At first get the UUID number of the filesystem
+
+```bash
+sudo blkid
+```
+
+Copy the UUID number which is between the quotes and open the boot table file
+
+```bash
+sudo nano /etc/fstab
+```
+
+add there the line
+
+```
+UUID=<your-UUID-number> /mnt/hdd ext4 defaults 0 2
+```
+
+Save and exit (CTRL+x, y and ENTER) and create an access point for the hdd
+
+```bash
+sudo mkdir -p /mnt/hdd
+```
+
+Now to verify the mounting procedure perform an automated mounting
+
+```bash
+sudo mount -a
+```
+
+Now check out whether a lost+found folder can be found in the mounted place
+
+```bash
+cd /mnt/hdd
+ll 
+```
+
+### Manual mount
+
+To mount manually the content from e.g. `/dev/sda1` do
+
+```bash
+sudo mount /dev/sda1 /mnt/hdd
+```
+
+### Adjust ownership of hdd
+
+Change the ownership to odroid user by
+
+```bash
+sudo chown odroid:odroid /mnt/hdd
+```
+
+Check whether permission settings are correct by creating a file
+
+```bash 
+echo "test" > new-test-file
+cat new-test-file
+``` 
+
+Now reboot (`sudo reboot`) and check whether automount is working correctly.
+
+
 
 ## Set timezone/locale data
 
@@ -83,5 +186,3 @@ https://wiki.odroid.com/odroid-xu4/software/ubuntu_nas/03_nas_services#build_a_c
 https://wiki.odroid.com/odroid-xu4/software/ubuntu_nas/05_ssl
 
 # Webmin
-
-
