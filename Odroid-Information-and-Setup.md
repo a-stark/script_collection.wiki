@@ -39,7 +39,7 @@ https://forum.odroid.com/viewtopic.php?f=147&t=27605&p=195896#p195895
 
 ## HDD integration
 
-![](https://wiki.odroid.com/_media/en/raid_select.png?cache=)
+![](https://wiki.odroid.com/_media/en/raid_select.png)
 
 There are four data storage modes on the CloudShell2: RAID 0, RAID 1, SPAN and PM. This means that the hard disks will be detected separately in PM mode.
 To select the RAID mode, set the RAID Mode DIP Switch to the setting that you want, then apply power while pressing the RAID Setup Key button until booting is complete. 
