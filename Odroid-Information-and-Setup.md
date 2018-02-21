@@ -187,17 +187,112 @@ Once the installation is done, you should change timezone specified in a setting
 ```bash
 sudo nano /etc/php/7.1/fpm/php.ini
 ```
-Find ["data.timezone"](http://php.net/manual/de/timezones.europe.php) and change it to your location, i.e. to 
+Find ["date.timezone"](http://php.net/manual/de/timezones.europe.php) and change it to your location, i.e. to 
 
 ```php
 date.timezone = 'Europe/Berlin'`
 ```
 It may be commented out by default.
 
+## MariaDB
+
+Official(or any) PPA for MariaDB based on ARM architecture is not available for now. You should just install it from the repository which is provided from Ubuntu. Their MariaDB packages will be slowly updated.
+Additionally, you should install php-mysql package to interlock your MariaDB and PHP.
+
+```bash
+sudo apt-get update && sudo apt-get install mariadb-server mariadb-client php-mysql
+```
+
+You should set the language in MariaDB to use UTF-8 encoding.
+
+```bash
+sudo nano /etc/mysql/conf.d/mysql.cnf
+```
+
+ Delete all the existing contents, and copy-paste a new contents below. 
+
+```
+# MariaDB-specific config file.
+# Read by /etc/mysql/my.cnf
+ 
+[client]
+# Default is Latin1, if you need UTF-8 set this (also in server section)
+default-character-set = utf8mb4
+ 
+[mysqld]
+#
+# * Character sets
+#
+# Default is Latin1, if you need UTF-8 set all this (also in client section)
+#
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
+character_set_server = utf8mb4
+collation_server = utf8mb4_unicode_ci
+```
+
+As a last step, restart MariaDB
+
+```bash
+sudo service mysql restart
+```
+
+
 ## NGINX
 
 To install Nginx, you should add a repository for Nginx in advance. And you can install latest Nginx for ARM, version 1.12 or above. The branch from 'ondrej' follows latest NGINX Stable packages compiled against OpenSSL 1.0.2 for HTTP/2 support with ALPN.
 
+```bash
+sudo add-apt-repository ppa:ondrej/nginx
+sudo apt-get update && sudo apt-get install nginx
+```
+
+And if you want to use it with PHP, server settings must be modified.
+
+```bash
+sudo mv /etc/nginx/sites-available/default /etc/nginx/sites-available/default.backup
+sudo nano /etc/nginx/sites-available/default
+```
+
+Put below into the new default server file (or comment out the corresponding lines in the default config).
+
+```php
+server {
+	listen 80 default_server;
+	listen [::]:80 default_server;
+ 
+	root /var/www/html;
+ 
+	index index.html index.php;
+ 
+	server_name _;
+ 
+	location / {
+		try_files $uri $uri/ =404;
+	}
+ 
+        # This option is important for using PHP.
+	location ~ \.php$ {
+		include snippets/fastcgi-php.conf;
+		fastcgi_pass unix:/var/run/php/php7.1-fpm.sock;
+	}
+}
+```
+
+Finally, restart Nginx
+
+```bash
+sudo service nginx reload
+```
+
+## Operation test
+ You can test whether it is operated properly or not by creating simple PHP information page.
+
+```bash
+echo "<?php phpinfo(); ?>" | sudo tee /var/www/html/index.php
+```
+
+And when you access to http://{ODROID IP}/, then it shows you the information of PHP related things on your system.
 
 # Samba
 
