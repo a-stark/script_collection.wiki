@@ -296,8 +296,18 @@ And when you access to http://{ODROID IP}/, then it shows you the information of
 
 # Samba
 
-https://wiki.odroid.com/odroid-xu4/software/ubuntu_nas/03_nas_services#samba
+Install [Samba](https://wiki.odroid.com/odroid-xu4/software/ubuntu_nas/03_nas_services#samba) by:
 
+```bash
+sudo apt-get update
+sudo apt-get install samba samba-common smbclient
+```
+
+    Set the user odroid for samba and its password
+
+```bash
+sudo smbpasswd -a bananapi
+```
 # Sabre/Dav
 
 Own service for calender and contacts.
