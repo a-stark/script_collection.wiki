@@ -300,14 +300,68 @@ Install [Samba](https://wiki.odroid.com/odroid-xu4/software/ubuntu_nas/03_nas_se
 
 ```bash
 sudo apt-get update
-sudo apt-get install samba samba-common smbclient
+sudo apt-get install samba
 ```
 
-    Set the user odroid for samba and its password
+Set the user odroid for samba and its password
 
 ```bash
-sudo smbpasswd -a bananapi
+sudo smbpasswd -a odroid
 ```
+
+and configure the samba folders other should be able to see in the network in
+
+```bash
+sudo nano /etc/samba/smb.conf
+```
+
+A configuration file can look like
+
+```conf
+[OdroidHDD]
+  comment = Odroid HDD
+  path = /mnt/hdd
+  valid users = your-user-name other-name1 other-name2 @your-group-name
+  browseable=Yes
+  writeable=Yes
+#  only guest=no
+  create mask=0775
+  directory mask=0775
+  public=no
+# Tweaks
+write cache size = 524288
+getwd cache = yes
+use sendfile = yes
+min receivefile size = 16384
+socket options = TCP_NODELAY IPTOS_LOWDELAY
+```
+
+In this file, find the line with
+
+```conf 
+   syslog = 0
+```
+(normally in the Debugging/Accounting section) and comment it out, since it is deprecated and add below that line
+
+```conf
+#   syslog = 0
+  logging = syslog@1 /var/log/samba/log.%m
+```
+
+Then, increase the limit of file descriptors to 16384, which is the minimum for Windows systems (so that you will not obtain an "too many files open" message if filesystem is accessed with a Windows system, [more information here](https://serverfault.com/questions/509560/resolving-samba-testparm-message-rlimit-max-rlimit-max-8192-below-minimum-wi)).
+
+```bash
+ulimit -n 16384
+```
+
+Run a test to check whether the samba configuration is successful and without any errors, then restart the service.
+
+```bash
+sudo testparm
+sudo service smbd restart
+```
+
+
 # Sabre/Dav
 
 Own service for calender and contacts.
