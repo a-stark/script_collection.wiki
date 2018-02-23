@@ -196,7 +196,7 @@ It may be commented out by default.
 
 ## MariaDB
 
-Official(or any) PPA for MariaDB based on ARM architecture is not available for now. You should just install it from the repository which is provided from Ubuntu. Their MariaDB packages will be slowly updated.
+Official (or any) PPA for MariaDB based on ARM architecture is not available for now. You should just install it from the repository which is provided from Ubuntu. Their MariaDB packages will be slowly updated.
 Additionally, you should install php-mysql package to interlock your MariaDB and PHP.
 
 ```bash
@@ -209,7 +209,7 @@ You should set the language in MariaDB to use UTF-8 encoding.
 sudo nano /etc/mysql/conf.d/mysql.cnf
 ```
 
- Delete all the existing contents, and copy-paste a new contents below. 
+Delete all the existing contents, and copy-paste a new contents below. 
 
 ```
 # MariaDB-specific config file.
@@ -236,6 +236,23 @@ As a last step, restart MariaDB
 ```bash
 sudo service mysql restart
 ```
+
+Now MariaDB has to be configured and you need to set the root password to access the database. Run therefore the installation script
+
+```bash
+sudo mysql_secure_installation
+```
+
+(remember the name mysql is here just for compatibility reasons to mariadb). In this you will be asked for your database root password (not the root password for the odroid system). If non is set (when you run the installation the first time) press ENTER. Follow the installation instructions, i.e.
+- set a database root password
+- remove anonymous user access to database (=> Yes)
+- disallow root login remotely (=> Yes)
+- remove test database and access to it (=> Yes)
+- reload privilege table (=> Yes)
+
+
+
+
 
 
 ## NGINX
@@ -286,13 +303,20 @@ sudo service nginx reload
 ```
 
 ## Operation test
+
  You can test whether it is operated properly or not by creating simple PHP information page.
 
 ```bash
 echo "<?php phpinfo(); ?>" | sudo tee /var/www/html/index.php
 ```
 
-And when you access to http://{ODROID IP}/, then it shows you the information of PHP related things on your system.
+And when you access to `http://{ODROID IP}/index.php`, then it shows you the information of PHP related things on your system. By default `http://{ODROID IP}` will show the information related to the NGINX server installation.
+
+## Further references to LEMP
+
+- [LEMP stack web server: Linux, NGINX, MariaDB, and PHP on the ODROID-HC1](https://magazine.odroid.com/article/lemp-stack-web-server-linux-nginx-mariadb-php-odroid-hc1/)
+- 
+
 
 # Samba
 
@@ -370,6 +394,29 @@ https://www.datamate.org/blog/eigener-caldav-server-mit-sabredav/
 
 
 # Seafile installation under Ubuntu 16.04
+
+## Create a seafile user
+
+```bash
+sudo adduser --gecos ',,,' --disabled-password --home /home/seafile seafile
+```
+
+In order to change to the seafile user, perform
+
+```bash
+sudo su seafile
+```
+
+This gives you the ability to check quickly, whether you have access to certain folders/files.
+
+## Download Seafile
+
+Get the latest seafile server version with. In the original installation instructions seafile is installed 
+
+
+Remember that odroid XU4 is a 32bit processor, so take the correct ubuntu server installation for that.
+
+
 
 https://blog.yumdap.net/seafile-mit-nginx-unter-ubuntu-einsetzen/
 
