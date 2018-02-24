@@ -536,9 +536,16 @@ for information.
 
 ## Run Seafile server the first time
 
+As the `seafile` user cd to the folder `*\seafile-server-latest\` and start seafile and seahub
+
 ```bash
+./seafile start
+./seahub start
 ```
 
+During the first start of seahub, you have to specify the email of the admin account.
+
+And that is it! Seafile is installed.
 
 
 ## Using seafile CLi
