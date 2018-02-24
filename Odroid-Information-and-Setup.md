@@ -545,8 +545,15 @@ As the `seafile` user cd to the folder `*\seafile-server-latest\` and start seaf
 
 During the first start of seahub, you have to specify the email of the admin account.
 
-And that is it! Seafile is installed.
+And that is it! Seafile is installed. Test the installation of seafile by accessing the web-interface seahub like `http://{ODROID IP}:8000`
 
+## Nginx configuration for Seafile
+
+...
+
+## Enabling SSL with Nginx
+
+...
 
 ## Using seafile CLi
 
