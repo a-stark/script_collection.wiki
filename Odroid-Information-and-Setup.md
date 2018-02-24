@@ -1,5 +1,7 @@
 # Setup the Odroid system
 
+The following instruction guide was tested for Ubuntu 16.04.
+
 http://odroid.com/dokuwiki/doku.php?id=en:xu4_cloudshell2:software_settings
 
 software guide 
@@ -251,10 +253,6 @@ sudo mysql_secure_installation
 - reload privilege table (=> Yes)
 
 
-
-
-
-
 ## NGINX
 
 To install Nginx, you should add a repository for Nginx in advance. And you can install latest Nginx for ARM, version 1.12 or above. The branch from 'ondrej' follows latest NGINX Stable packages compiled against OpenSSL 1.0.2 for HTTP/2 support with ALPN.
@@ -385,15 +383,22 @@ sudo testparm
 sudo service smbd restart
 ```
 
-
-# Sabre/Dav
-
-Own service for calender and contacts.
-
-https://www.datamate.org/blog/eigener-caldav-server-mit-sabredav/
-
-
 # Seafile installation under Ubuntu 16.04
+
+## General information
+
+Seafile is an open source secure cloud storage platform like Dropbox. It is based on python. You can easily create your own private cloud using Seafile.
+
+Using Seafile you can easily synchronize your files and data with PC and mobile devices. You can manage your all data files from central location using it's web interface.
+
+The main difference between Seafile and Dropbox is that Seafile is a self-hosted file sharing solution for private cloud applications.
+
+Seafile provides lot's of features such as :
+
+1. Public link sharing for uploading and downloading.
+2. Support client side encryption.
+3. Support version control, LDAP authentication and Two-factor authentication.
+4. Antivirus and office web app integration.
 
 ## Create a seafile user
 
@@ -409,22 +414,145 @@ sudo su seafile
 
 This gives you the ability to check quickly, whether you have access to certain folders/files.
 
-## Download Seafile
+## Create databases for seafile
 
-Get the latest seafile server version with. In the original installation instructions seafile is installed 
+The [seafile installation](https://manual.seafile.com/deploy/using_mysql.html) requires that three components of Seafile Server need their own databases:
+
+- ccnet server
+- seafile server
+- seahub
+
+for each of those, we need to create a database and grand the user seafile access to it. The MariaDB database has to be configured prior to this step. See above.
+
+Open the mysql command line tool by
+
+```bash
+sudo mysql
+```
+
+Now the [mysql commands](https://dev.mysql.com/doc/refman/5.7/en/mysql-commands.html) have to be used here. Type in line by line the following statement
+
+```mysql
+create database `ccnet-db` character set = 'utf8';
+create database `seafile-db` character set = 'utf8';
+create database `seahub-db` character set = 'utf8';
+
+create user 'seafile'@'localhost' identified by 'seafile';
+SET PASSWORD FOR 'seafile'@'localhost' = PASSWORD('cleartextpassword');
+
+GRANT ALL PRIVILEGES ON `ccnet-db`.* to `seafile`@localhost;
+GRANT ALL PRIVILEGES ON `seafile-db`.* to `seafile`@localhost;
+GRANT ALL PRIVILEGES ON `seahub-db`.* to `seafile`@localhost;
+
+flush privileges;
+exit
+``` 
+
+Replace `cleartextpassword` by the actual chosen password for the mysql user seafile.
+Creating the databases prior to the seafile installation is quite crucial, since the `seafile` user, will not be equipped with `sudo` (admin) privileges (which is recommended). During the installation process a root access to mysql will be requested. Since the installation is done with the seafile server, those access cannot be granted during the installation (which would cause the installation to fail). Therefore, the databases have to be created before the installation of seafile.
+
+## Prerequisites for the seafile server
+
+The [seafile instructions](https://manual.seafile.com/deploy/using_mysql.html) require that the following packages to be installed on the system:
+
+- python 2.7
+- python-setuptools
+- python-imaging
+- python-ldap
+- python-mysqldb
+- python-urllib3
+- python-memcache (or python-memcached)
+
+Install the above mentioned packages by
+
+```bash
+sudo apt-get update
+sudo apt-get install python
+sudo apt-get install python2.7 libpython2.7 python-setuptools python-imaging python-ldap python-mysqldb python-memcache python-urllib3 python-pip python-dev libmemcached-dev zlib1g-dev python-requests memcached ffmpeg 
+```
+
+## Download and Installation of Seafile
+
+Login as `seafile` user and move to the home directory with `cd`: 
+
+```bash
+sudo su seafile
+cd
+```
+
+For odroid system get [the latest seafile version](https://github.com/haiwen/seafile-rpi/releases) for raspberry pi, since this can be used for arm7 processors. It is **NOT** possible to use the Ubuntu server installations.  The current version is 6.2.5.
+
+```bash
+wget https://github.com/haiwen/seafile-rpi/releases/download/v6.2.5/seafile-server_6.2.5_stable_pi.tar.gz
+tar -xf seafile-server_*
+mkdir installed
+mv seafile-server_* installed
+cd seafile-server-*
+```
+
+The installation script will configure seafile, run it by
+
+```bash
+bash setup-seafile-mysql.sh
+```
+
+The installation will ask for
+- servername (choose a name for seafile server)
+- server ip or domain (the domain of your server)
+- seafile data dir (=> where data should be stored)
+- fileserver port (8082 as default)
+- Choose a way to initialize seafile database (=>remember, the mysql database were already created, so choose 2)
+- mysql server host (choose default: localhost)
+- mysql server port (choose default: 3306)
+- mysql user for seafile (the name which was used in the database creation, so `seafile`)
+- password for seafile mysql user (the password you have chosen in `cleartextpassword`).
+- ccnet dabase name (=> ccnet-db)
+- seafile dabase name (=> seafile-db)
+- seahub dabase name (=> seahub-db)
+
+If the setup is successful, you should get
+
+```bash
+-----------------------------------------------------------------
+Your seafile server configuration has been finished successfully.
+-----------------------------------------------------------------
+
+run seafile server:     ./seafile.sh { start | stop | restart }
+run seahub  server:     ./seahub.sh  { start <port> | stop | restart <port> }
+
+-----------------------------------------------------------------
+If you are behind a firewall, remember to allow input/output of these tcp ports:
+-----------------------------------------------------------------
+
+port of seafile fileserver:   8082
+port of seahub:               8000
+
+When problems occur, Refer to
+
+        https://github.com/haiwen/seafile/wiki
+
+for information.
+```
+
+## Run Seafile server the first time
+
+```bash
+```
 
 
-Remember that odroid XU4 is a 32bit processor, so take the correct ubuntu server installation for that.
 
+## Using seafile CLi
 
+The overview of the command line interface of seafile can be found here:
 
-https://blog.yumdap.net/seafile-mit-nginx-unter-ubuntu-einsetzen/
+https://seacloud.cc/group/3/wiki/seafile-cli-manual
 
-There is a nice tutorial from linodo but I some configuration option are not favourable (e.g. admin seafile user). Still a nice collection and guideline with lots of links to other tutorials.
+## References for Seafile installation
 
-https://linode.com/docs/applications/cloud-storage/install-seafile-with-nginx-on-ubuntu-1604/
+- [Seafile mit Nginx unter Ubuntu einsetzen](https://blog.yumdap.net/seafile-mit-nginx-unter-ubuntu-einsetzen/)
+- [How to Install and Configure Seafile on Ubuntu 16.04 Server](https://hostpresto.com/community/tutorials/how-to-install-and-configure-seafile-on-ubuntu-16-04-server/)
+- There is a nice tutorial from linodo but I some configuration option are not favourable (e.g. admin seafile user). Still a nice collection and guideline with lots of links to other tutorials. https://linode.com/docs/applications/cloud-storage/install-seafile-with-nginx-on-ubuntu-1604/  
 
-https://linode.com/docs/applications/cloud-storage/install-seafile-with-nginx-on-ubuntu-1604/  
 
 # OpenVPN configuration
 
@@ -435,3 +563,11 @@ https://wiki.odroid.com/odroid-xu4/software/ubuntu_nas/03_nas_services#build_a_c
 https://wiki.odroid.com/odroid-xu4/software/ubuntu_nas/05_ssl
 
 # Webmin
+
+http://www.webmin.com/
+
+# Sabre/Dav
+
+Own service for calender and contacts.
+
+https://www.datamate.org/blog/eigener-caldav-server-mit-sabredav/
