@@ -357,7 +357,10 @@ Install Cerbot package after adding a appropriate PPA.
 ```bash
 sudo add-apt-repository ppa:certbot/certbot
 sudo apt-get update && sudo apt-get install certbot
+sudo apt-get install python-certbot-nginx
 ```
+
+The last one will install the nginx plugin.
 
 Now we need to create the SSL Certificate. We can start off by creating a directory that will be used to hold all of our SSL information. We should create this under the Nginx configuration directory:
 
@@ -412,7 +415,9 @@ An optional company name []:Enigma
 
 With this key, nginx can communicate via an encrypted connection.
 
-this file should look like that:
+## Further references:
+
+https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-14-04
 
 # Samba
 
@@ -758,8 +763,24 @@ server {
     }
  
     location /.well-known/acme-challenge/ {
+        # If you attempt to apply a SSL certificate to the service that
+        # hasn't website source file at the webroot(/var/www in general) path
+        # like Transmission or Seafile
+        # uncomment following code to specify a webroot path temporally
+        # with referring to the example.
+        #
+        # Make sure that you've created a directory that is named same as the domain.
+        # example) 
+        # $ sudo mkdir -p /var/www/letsencrypt_temp/my-transmission.duckdns.org
+        # root /var/www/letsencrpyt_temp/my-transmission.duckdns.org;
+ 
+        #root /var/www/letsencrypt_temp/domain-name;
+        allow all;
+        default_type "text/plain";
+
         # hier das Verzeichnis angeben, in welches der letsencrypt-bot seine Verifikations-Dateien ablegt.
         alias /var/www/vhosts/seafile.domain.tld/.well-known/acme-challenge/;
+
     }
 }
 ```
@@ -822,12 +843,23 @@ Restart seafile and seahub and log out.
 ```bash
 bash /home/seafile/seafile-server-latest/seafile.sh restart
 bash /home/seafile/seafile-server-latest/seahub.sh restart
+exit
 ```
 
+As a last step, we need to generate the certificate with `certbot`, by using
 
-## Enabling SSL with Nginx
+```bash
+sudo certbot --nginx -d seafile.enigma.home-webserver.de -d www.seafile.enigma.home-webserver.de
+```
 
+Type in the required webaddress (i.e. `webmaster@enigma.home-webserver.de` but remember, this email should exist!!) and agree to the terms.
 ...
+
+Now seafile is activated for ssl usage.
+
+Test this by entering the URL in the following website:
+
+https://www.ssllabs.com/ssltest/index.html .
 
 ## Using seafile CLi
 
