@@ -838,6 +838,23 @@ Update the configuration of seafile fileserver is in the [fileserver] section of
 nano /home/seafile/conf/seafile.conf
 ```
 
+insert the text under the section [fileserver]:
+
+```bash
+
+[fileserver]
+# bind address for fileserver
+# default to 0.0.0.0, if deployed without proxy: no access restriction
+# set to 127.0.0.1, if used with local proxy: only access by local
+host = 127.0.0.1
+
+# Set maximum upload file size to 200M.
+max_upload_size=200
+
+# Set maximum download directory size to 200M.
+max_download_dir_size=200
+```
+
 Restart seafile and seahub and log out.
 
 ```bash
