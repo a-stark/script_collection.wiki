@@ -294,11 +294,43 @@ server {
 }
 ```
 
+In order to avoid a possible hash bucket memory problem that can arise from adding additional server names, we will go ahead and adjust a single value within our `/etc/nginx/nginx.conf file`. Open the file now:
+
+```bash
+sudo nano /etc/nginx/nginx.conf
+```
+
+Within the file, find the server_names_hash_bucket_size directive. Remove the # symbol to uncomment the line:
+
+```bash
+http {
+    . . .
+
+    server_names_hash_bucket_size 64;
+
+    . . .
+}
+```
+
+Save and close the file when you are finished. Next, test to make sure that there are no syntax errors in any of your Nginx files:
+
+```bash
+sudo nginx -t
+```
+
+
 Finally, restart Nginx
 
 ```bash
 sudo service nginx reload
 ```
+
+The command
+
+```bash
+sudo nginx -s reload
+```
+will do the same.
 
 ## Operation test
 
@@ -315,6 +347,72 @@ And when you access to `http://{ODROID IP}/index.php`, then it shows you the inf
 - [LEMP stack web server: Linux, NGINX, MariaDB, and PHP on the ODROID-HC1](https://magazine.odroid.com/article/lemp-stack-web-server-linux-nginx-mariadb-php-odroid-hc1/)
 - 
 
+# Install Certbot - Let's Encrypt - certificate for NGINX
+
+This guide is a mixture of the references [official odroid guide](https://wiki.odroid.com/odroid-xu4/software/ubuntu_nas/05_ssl), [general SSL guide](https://www.digitalocean.com/community/tutorials/how-to-create-an-ssl-certificate-on-nginx-for-ubuntu-14-04) and the [official guide from seafile](https://manual.seafile.com/deploy/https_with_nginx.html).
+
+Certbot is a Linux package of Let's Encrypt that is a Certificate Authority (CA) providing an SSL certificate for free.
+Install Cerbot package after adding a appropriate PPA.
+
+```bash
+sudo add-apt-repository ppa:certbot/certbot
+sudo apt-get update && sudo apt-get install certbot
+```
+
+Now we need to create the SSL Certificate. We can start off by creating a directory that will be used to hold all of our SSL information. We should create this under the Nginx configuration directory:
+
+```bash
+sudo mkdir /etc/nginx/ssl
+```
+
+Now that we have a location to place our files, we can create the SSL key and certificate files in one motion by typing:
+
+```bash
+sudo openssl req -x509 -nodes -days 3650 -newkey rsa:4096 -keyout /etc/nginx/ssl/nginx_ssl.key -out /etc/nginx/ssl/nginx_ssl.crt
+```
+
+or step by step
+
+```bash
+cd /etc/nginx/ssl
+sudo openssl genrsa -out nginx_ssl.key 4096
+sudo openssl req -new -sha256 -key nginx_ssl.key -out nginx_ssl.csr
+sudo openssl x509 -req -sha256 -days 3650 -in nginx_ssl.csr -signkey nginx_ssl.key -out nginx_ssl.crt
+```
+
+You will be asked a series of questions. Before we go over that, let's take a look at what is happening in the command we are issuing:
+
+- openssl: This is the basic command line tool for creating and managing OpenSSL certificates, keys, and other files.
+- req: This subcommand specifies that we want to use X.509 certificate signing request (CSR) management. The "X.509" is a public key infrastructure standard that SSL and TLS adheres to for its key and certificate management. We want to create a new X.509 cert, so we are using this subcommand.
+- x509: This further modifies the previous subcommand by telling the utility that we want to make a self-signed certificate instead of generating a certificate signing request, as would normally happen.
+- nodes: This tells OpenSSL to skip the option to secure our certificate with a passphrase. We need Nginx to be able to read the file, without user intervention, when the server starts up. A passphrase would prevent this from happening because we would have to enter it after every restart.
+- days 365: This option sets the length of time that the certificate will be considered valid. We set it for one year here.
+- newkey rsa:2048: This specifies that we want to generate a new certificate and a new key at the same time. We did not create the key that is required to sign the certificate in a previous step, so we need to create it along with the certificate. The rsa:2048 portion tells it to make an RSA key that is 2048 bits long.
+- keyout: This line tells OpenSSL where to place the generated private key file that we are creating.
+-out: This tells OpenSSL where to place the certificate that we are creating.
+
+As we stated above, these options will create both a key file and a certificate. We will be asked a few questions about our server in order to embed the information correctly in the certificate.
+
+Fill out the prompts appropriately. The most important line is the one that requests the Common Name (e.g. server FQDN or YOUR name). You need to enter the domain name that you want to be associated with your server. You can enter the public IP address instead if you do not have a domain name.
+
+The entirety of the prompts will look something like this:
+
+```bash
+Country Name (2 letter code) [AU]:DE
+State or Province Name (full name) [Some-State]:BW
+Locality Name (eg, city) []: Musterstadt
+Organization Name (eg, company) [Internet Widgits Pty Ltd]:Enigma
+Organizational Unit Name (eg, section) []:Enigma
+Common Name (e.g. server FQDN or YOUR name) []:enigma.home-webserver.de
+Email Address []:webmaster@enigma.home-webserver.de
+
+A challenge password []:<your-password>
+An optional company name []:Enigma
+```
+
+With this key, nginx can communicate via an encrypted connection.
+
+this file should look like that:
 
 # Samba
 
@@ -549,7 +647,183 @@ And that is it! Seafile is installed. Test the installation of seafile by access
 
 ## Nginx configuration for Seafile
 
-...
+We will configure the website such, that an access on port 80 will be redirected to port 443, to enforce an encrypted connection. Move to the folder where nginx contains all its access handling procedures for the websites and create a new file
+
+```bash
+cd /etc/nginx/sites-available
+sudo nano seahub
+```
+
+and paste the following content into it:
+
+```bash
+server {
+    listen       80;
+    server_name  seafile.enigma.home-webserver.de www.seafile.enigma.home-webserver.de;
+
+    # redirect only to ssl side if the host is correct, otherwise return error.
+    if ($host = "seafile.enigma.home-webserver.de"){
+         rewrite ^ https://$server_name$request_uri? redirect;
+    }
+    return 403;
+
+    #rewrite ^ https://$http_host$request_uri? permanent;    # force redirect http to https
+    #rewrite ^(.*) https://$server_name permanent;
+}
+```
+`CTRL-X` and type in `y`. This is the access via port 80, i.e. via `http` protocol. Now write the actual ssl access
+
+```bash
+sudo nano seahub_ssl
+```
+
+and paste the following content
+
+```bash
+server {
+    listen 443;
+    ssl on;
+    ssl_certificate /etc/nginx/ssl/nginx_ssl.crt;        # path to your cacert.pem
+    ssl_certificate_key /etc/nginx/ssl/nginx_ssl.key;    # path to your privkey.pem
+    server_name seafile.enigma.home-webserver.de www.seafile.enigma.home-webserver.de;
+
+    # Although the certificate could be used for other subdomains, which will
+    # be not certified anyway, the following check prevents any acceptance of
+    # non matching subdomains otherwise stated in the servername:
+
+    set $check_flag 0; # set the check flag to true if match is successful
+
+    if ($host = "seafile.enigma.home-webserver.de"){
+        set $check_flag 1;
+    }
+
+    if ($host = "www.seafile.enigma.home-webserver.de"){
+        set $check_flag 1;
+    }
+
+    if ($check_flag = 0){
+        return 403;
+    }
+
+    error_page 497  https://$host:$server_port$request_uri;
+    ssl_session_timeout 5m;
+    ssl_session_cache shared:SSL:5m;
+    server_tokens off;
+
+    location / {
+        proxy_pass         http://127.0.0.1:8000;
+        proxy_set_header   Host $host;
+        proxy_set_header   X-Real-IP $remote_addr;
+        proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Host $server_name;
+        proxy_set_header   X-Forwarded-Proto https;
+        proxy_read_timeout  1200s;
+ 
+        access_log      /var/log/nginx/seahub.access.log;
+        error_log       /var/log/nginx/seahub.error.log;
+
+        # used for view/edit office file via Office Online Server
+        client_max_body_size 0;
+    }
+ 
+    location /seafhttp {
+        rewrite ^/seafhttp(.*)$ $1 break;
+        proxy_pass http://127.0.0.1:8082;
+        client_max_body_size 0;
+        proxy_connect_timeout  36000s;
+        proxy_read_timeout  36000s;
+        proxy_send_timeout  36000s;
+        send_timeout  36000s;
+
+        proxy_request_buffering off;
+    }
+ 
+    location /seafdav {
+        proxy_pass         http://127.0.0.1:8080;
+        proxy_set_header   Host $host;
+        proxy_set_header   X-Real-IP $remote_addr;
+        proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Host $server_name;
+        proxy_read_timeout  1200s;
+ 
+        client_max_body_size 0;
+        proxy_request_buffering off;
+ 
+        access_log      /var/log/nginx/seafdav.access.log;
+        error_log       /var/log/nginx/seafdav.error.log;
+    }
+ 
+    location /media {
+        root /home/seafile/seafile-server-latest/seahub;
+    }
+ 
+    location /.well-known/acme-challenge/ {
+        # hier das Verzeichnis angeben, in welches der letsencrypt-bot seine Verifikations-Dateien ablegt.
+        alias /var/www/vhosts/seafile.domain.tld/.well-known/acme-challenge/;
+    }
+}
+```
+
+By creating symbolic links in the folder `/etc/nginx/sites-enabled` to the actual configuration, you will activate the current site definition.
+
+```bash
+sudo ln -s /etc/nginx/sites-available/seahub /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/seahub_ssl /etc/nginx/sites-enabled/
+```
+
+Check, whether the nginx settings are valid by
+
+```bash
+sudo nginx -s reload
+```
+
+
+Now we need to configure seafile for the TLS and the own website. In order to do this, login as `seafile` user
+
+```bash
+sudo su seafile
+```
+
+and do the following has to be adjusted
+
+```bash
+nano /home/seafile/conf/ccnet.conf
+```
+
+Correct in this file the service_url address, from where seahub can be accessed.
+
+```bash
+SERVICE_URL = http://seafile.enigma.home-webserver.de:8000
+```
+
+`CTRL + X` and `y` to save the changes.
+
+Moreover, adjust the file
+
+```bash
+nano /home/seafile/conf/seahub_settings.py
+```
+
+by inserting
+
+```bash
+FILE_SERVER_ROOT = 'https://seafile.enigma.home-webserver.de/seafhttp'
+SITE_BASE = 'https://seafile.enigma.home-webserver.de/'
+```
+
+Update the configuration of seafile fileserver is in the [fileserver] section of the file seafile.conf to local ip 127.0.0.1
+
+```bash
+nano /home/seafile/conf/seafile.conf
+```
+
+Restart seafile and seahub and log out.
+
+```bash
+bash /home/seafile/seafile-server-latest/seafile.sh restart
+bash /home/seafile/seafile-server-latest/seahub.sh restart
+```
+
 
 ## Enabling SSL with Nginx
 
@@ -572,9 +846,6 @@ https://seacloud.cc/group/3/wiki/seafile-cli-manual
 
 https://wiki.odroid.com/odroid-xu4/software/ubuntu_nas/03_nas_services#build_a_ca_certificate_authority
 
-# Install Certbot - Let's Encrypt
-
-https://wiki.odroid.com/odroid-xu4/software/ubuntu_nas/05_ssl
 
 # Webmin
 
