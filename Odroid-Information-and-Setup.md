@@ -862,18 +862,21 @@ bash /home/seafile/seafile-server-latest/seahub.sh restart
 exit
 ```
 
+## Generate SSL certificate with lets encrypt
+
 As a last step, we need to generate the certificate with `certbot`, by using
 
 ```bash
 sudo certbot --nginx -d seafile.enigma.home-webserver.de -d www.seafile.enigma.home-webserver.de
 ```
 
-Type in the required webaddress (i.e. `webmaster@enigma.home-webserver.de` but remember, this email should exist!!) and agree to the terms.
-...
+You will be asked two things:
 
-Now seafile is activated for ssl usage.
+First if you want to redirect traffic to https. Choose [1] since we have already configured that.
 
-Test this by entering the URL in the following website:
+Second, (if needed) type in the required webaddress (i.e. `webmaster@enigma.home-webserver.de` but remember, this email should exist!!) and agree to the terms.
+
+Now seafile is activated for ssl usage. Test this by entering the URL in the following website:
 
 https://www.ssllabs.com/ssltest/index.html .
 
@@ -989,7 +992,9 @@ The ssl configuration of nextcloud for nginx should look like this
 
 ```
 upstream php-handler {
-    server 127.0.0.1:9000;
+    server unix:/var/run/php/php7.1-fpm.sock;
+
+    #server 127.0.0.1:9000;
     #server unix:/var/run/php5-fpm.sock;
 }
 
@@ -1027,7 +1032,7 @@ server {
     add_header X-Permitted-Cross-Domain-Policies none;
 
     # Path to the root of your installation
-    root /var/www/html;
+    root /var/www/html/nextcloud;
 
     location = /robots.txt {
         allow all;
@@ -1037,21 +1042,22 @@ server {
 
     # The following 2 rules are only needed for the user_webfinger app.
     # Uncomment it if you're planning to use this app.
-    # rewrite ^/.well-known/host-meta /nextcloud/public.php?service=host-meta
+    # rewrite ^/.well-known/host-meta /public.php?service=host-meta
     # last;
+
     #rewrite ^/.well-known/host-meta.json
-    # /nextcloud/public.php?service=host-meta-json last;
+    # /public.php?service=host-meta-json last;
 
     location = /.well-known/carddav {
-      return 301 $scheme://$host/nextcloud/remote.php/dav;
+      return 301 $scheme://$host/remote.php/dav;
     }
     location = /.well-known/caldav {
-      return 301 $scheme://$host/nextcloud/remote.php/dav;
+      return 301 $scheme://$host/remote.php/dav;
     }
 
     location /.well-known/acme-challenge { }
 
-    location ^~ /nextcloud {
+    location ^~ / {
 
         # set max upload size
         client_max_body_size 512M;
@@ -1069,18 +1075,18 @@ server {
         # This module is currently not supported.
         #pagespeed off;
 
-        location /nextcloud {
-            rewrite ^ /nextcloud/index.php$uri;
+        location / {
+            rewrite ^ /index.php$uri;
         }
 
-        location ~ ^/nextcloud/(?:build|tests|config|lib|3rdparty|templates|data)/ {
+        location ~ ^/(?:build|tests|config|lib|3rdparty|templates|data)/ {
             deny all;
         }
-        location ~ ^/nextcloud/(?:\.|autotest|occ|issue|indie|db_|console) {
+        location ~ ^/(?:\.|autotest|occ|issue|indie|db_|console) {
             deny all;
         }
 
-        location ~ ^/nextcloud/(?:index|remote|public|cron|core/ajax/update|status|ocs/v[12]|updater/.+|ocs-provider/.+)\.php(?:$|/) {
+        location ~ ^/(?:index|remote|public|cron|core/ajax/update|status|ocs/v[12]|updater/.+|ocs-provider/.+)\.php(?:$|/) {
             fastcgi_split_path_info ^(.+\.php)(/.*)$;
             include fastcgi_params;
             fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
@@ -1094,7 +1100,7 @@ server {
             fastcgi_request_buffering off;
         }
 
-        location ~ ^/nextcloud/(?:updater|ocs-provider)(?:$|/) {
+        location ~ ^/(?:updater|ocs-provider)(?:$|/) {
             try_files $uri/ =404;
             index index.php;
         }
@@ -1102,7 +1108,7 @@ server {
         # Adding the cache control header for js and css files
         # Make sure it is BELOW the PHP block
         location ~ \.(?:css|js|woff|svg|gif)$ {
-            try_files $uri /nextcloud/index.php$uri$is_args$args;
+            try_files $uri /index.php$uri$is_args$args;
             add_header Cache-Control "public, max-age=15778463";
             # Add headers to serve security related headers  (It is intended
             # to have those duplicated to the ones above)
@@ -1120,11 +1126,13 @@ server {
         }
 
         location ~ \.(?:png|html|ttf|ico|jpg|jpeg)$ {
-            try_files $uri /nextcloud/index.php$uri$is_args$args;
+            try_files $uri /index.php$uri$is_args$args;
             # Optional: Don't log access to other assets
             access_log off;
         }
     }
+
+
 }
 ```
 
@@ -1140,6 +1148,25 @@ Check, whether the nginx settings are valid by
 ```bash
 sudo nginx -s reload
 ```
+
+## Generate for nextcloud a ssl certificate with lets encrypt
+
+As a last step, we need to generate the certificate with `certbot`, by using
+
+```bash
+sudo certbot --nginx -d nextcloud.enigma.home-webserver.de -d www.nextcloud.enigma.home-webserver.de
+```
+
+You will be asked two things:
+
+First if you want to redirect traffic to https. Choose [1] since we have already configured that.
+
+Second, (if needed) type in the required webaddress (i.e. `webmaster@enigma.home-webserver.de` but remember, this email should exist!!) and agree to the terms.
+...
+
+Now nextcloud is activated for ssl usage. Test this by entering the URL in the following website:
+
+https://www.ssllabs.com/ssltest/index.html .
 
 
 ## Adjust php config
