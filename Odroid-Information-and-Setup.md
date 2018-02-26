@@ -891,6 +891,7 @@ https://seacloud.cc/group/3/wiki/seafile-cli-manual
 - [Seafile mit Nginx unter Ubuntu einsetzen](https://blog.yumdap.net/seafile-mit-nginx-unter-ubuntu-einsetzen/)
 - [How to Install and Configure Seafile on Ubuntu 16.04 Server](https://hostpresto.com/community/tutorials/how-to-install-and-configure-seafile-on-ubuntu-16-04-server/)
 - There is a nice tutorial from linodo but I some configuration option are not favourable (e.g. admin seafile user). Still a nice collection and guideline with lots of links to other tutorials. https://linode.com/docs/applications/cloud-storage/install-seafile-with-nginx-on-ubuntu-1604/  
+- From the official [seafile wiki the mysql installation](https://manual.seafile.com/deploy/using_mysql.html).
 
 
 # NextCloud
@@ -1222,6 +1223,13 @@ Reload php7.1-fpm service.
 ```bash
 sudo service php7.1-fpm restart
 ```
+
+## Reference for Nextcloud
+
+- Mostly the [original Odroid guide](https://wiki.odroid.com/odroid-xu4/software/ubuntu_nas/03_nas_services#nextcloud) was used.
+- The official website gives also some good ideas about [nginx configurations](https://docs.nextcloud.com/server/13/admin_manual/installation/nginx.html).
+- for the ssl certificate creation, [this guide was used](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-14-04).
+- [This detailed nextcloud installation guide](https://decatec.de/home-server/nextcloud-auf-ubuntu-server-mit-nginx-mariadb-php-lets-encrypt-redis-und-fail2ban/) explains the whole installation process (in german).
 
 # OpenVPN configuration
 
