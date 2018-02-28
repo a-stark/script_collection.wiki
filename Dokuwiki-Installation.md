@@ -15,7 +15,7 @@ and paste the following content into it:
 server {
 
     listen 80;
-    server_name wiki.enigma.home-webserver.de dokuwiki.enigma.home-webserver.de www.wiki.enigma.home-webserver.de www.dokuwiki.en$
+    server_name dokuwiki.enigma.home-webserver.de www.dokuwiki.enigma.home-webserver.de
 
     rewrite ^ https://$http_host$request_uri? permanent;    # force redirect http to https
 }
