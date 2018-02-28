@@ -13,11 +13,22 @@ and paste the following content into it:
 
 ```nginx
 server {
+    listen       80;
+    server_name  dokuwiki.enigma.home-webserver.de www.dokuwiki.enigma.home-webserver.de;
 
-    listen 80;
-    server_name dokuwiki.enigma.home-webserver.de www.dokuwiki.enigma.home-webserver.de;
+    # redirect only to ssl side if the host is correct, otherwise return error.
+    if ($host = "dokuwiki.enigma.home-webserver.de"){
+         rewrite ^ https://$server_name$request_uri? redirect;
+    }
 
-    rewrite ^ https://$http_host$request_uri? permanent;    # force redirect http to https
+    if ($host = "www.dokuwiki.enigma.home-webserver.de"){
+         rewrite ^ https://$server_name$request_uri? redirect;
+    }
+
+    return 403;
+
+    #rewrite ^ https://$http_host$request_uri? permanent;    # force redirect http to https
+    #rewrite ^(.*) https://$server_name permanent;
 }
 ```
 
