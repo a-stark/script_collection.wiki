@@ -88,7 +88,7 @@ server {
         fastcgi_param  SCRIPT_FILENAME $document_root$fastcgi_script_name;
         fastcgi_param REDIRECT_STATUS 200;
         fastcgi_param  PATH_INFO        $uri;
-        fastcgi_pass unix:/var/run/php5-fpm.sock;
+        fastcgi_pass unix:/var/run/php/php7.1-fpm.sock;   # ADJUSTING THIS SOCKET IS VERY IMPORTANT!!
     }
 
 
