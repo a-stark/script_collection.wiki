@@ -665,15 +665,22 @@ server {
     listen       80;
     server_name  seafile.enigma.home-webserver.de www.seafile.enigma.home-webserver.de;
 
+
     # redirect only to ssl side if the host is correct, otherwise return error.
     if ($host = "seafile.enigma.home-webserver.de"){
          rewrite ^ https://$server_name$request_uri? redirect;
     }
+
+    if ($host = "www.seafile.enigma.home-webserver.de"){
+         rewrite ^ https://$server_name$request_uri? redirect;
+    }
+
     return 403;
 
     #rewrite ^ https://$http_host$request_uri? permanent;    # force redirect http to https
     #rewrite ^(.*) https://$server_name permanent;
 }
+
 ```
 `CTRL-X` and type in `y`. This is the access via port 80, i.e. via `http` protocol. Now write the actual ssl access
 
@@ -974,6 +981,9 @@ server {
 
     # redirect only to ssl side if the host is correct, otherwise return error.
     if ($host = "nextcloud.enigma.home-webserver.de"){
+         rewrite ^ https://$server_name$request_uri? redirect;
+    }
+    if ($host = "www.nextcloud.enigma.home-webserver.de"){
          rewrite ^ https://$server_name$request_uri? redirect;
     }
     return 403;
