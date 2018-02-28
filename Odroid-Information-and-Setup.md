@@ -535,7 +535,7 @@ sudo mysql
 
 Now the [mysql commands](https://dev.mysql.com/doc/refman/5.7/en/mysql-commands.html) have to be used here. Type in line by line the following statement
 
-```mysql
+```sql
 create database `ccnet-db` character set = 'utf8';
 create database `seafile-db` character set = 'utf8';
 create database `seahub-db` character set = 'utf8';
@@ -909,7 +909,7 @@ sudo mysql -u root -p
 
 and then perform
 
-```mysql
+```sql
 CREATE DATABASE `nextcloud-db`;
 CREATE USER 'nextcloud'@'localhost' IDENTIFIED BY 'cleartextpassword';
 GRANT ALL PRIVILEGES ON `nextcloud-db`.* TO 'nextcloud'@'localhost' IDENTIFIED BY 'cleartextpassword';
