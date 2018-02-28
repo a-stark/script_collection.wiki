@@ -479,6 +479,19 @@ Then, increase the limit of file descriptors to 16384, which is the minimum for 
 ulimit -n 16384
 ```
 
+To set this setting as default parameter open the security settings
+
+```bash
+sudo nano /etc/security/limits.conf
+```
+
+and paster at the end of the line
+
+```
+*              -       nofile         16384
+```
+
+
 Run a test to check whether the samba configuration is successful and without any errors, then restart the service.
 
 ```bash
