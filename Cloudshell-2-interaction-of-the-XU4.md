@@ -1,3 +1,31 @@
+# The cloudshell2 fan
+
+source code:
+https://code.launchpad.net/~kyle1117/+junk/cloudshell2-fan
+
+another fan control
+
+https://github.com/crazyquark/xu4-cloudshell2-fancontrol/blob/master/cloudshell-lcd
+
+
+# The LCD panel
+
+configure HDMI and LCD panel to have display at the same time.
+https://forum.odroid.com/viewtopic.php?f=93&t=15666
+
+Github old source
+https://github.com/mdrjr/cloudshell_lcd
+
+operating LCD under cloudshell
+https://forum.odroid.com/viewtopic.php?f=146&t=26311&start=50
+
+switch between LCD and monitor screen
+https://forum.odroid.com/viewtopic.php?f=95&t=26841#p188974
+
+software steps for working LCD:
+https://forum.odroid.com/viewtopic.php?f=147&t=27605&p=195896#p195895
+
+
 # Utilizing the GPIO connector
 
 A good explanation about the basics of the 12pin port can be found [in the manufacturer wiki](https://wiki.odroid.com/odroid-xu4/application_note/gpio/enhancement_12pins). You certainly have to look in the [Pin description](https://wiki.odroid.com/odroid-xu4/hardware/expansion_connectors#con_11_-_2x6_pins) to understand, which pins can be used, and how.
