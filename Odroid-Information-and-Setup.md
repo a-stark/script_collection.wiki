@@ -1227,6 +1227,60 @@ sudo service php7.1-fpm restart
 - for the ssl certificate creation, [this guide was used](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-14-04).
 - [This detailed nextcloud installation guide](https://decatec.de/home-server/nextcloud-auf-ubuntu-server-mit-nginx-mariadb-php-lets-encrypt-redis-und-fail2ban/) explains the whole installation process (in german).
 
+# Cron job settings
+
+Cron jobs give you the possibility to perform periodic operations (min. every minute). One has to distinguish between cron job which are executed by the user or by the root.
+
+Checking out the cron job of the user can be done by
+
+```bash
+crontab -e
+```
+
+of from the admin (root) user by
+
+```bash
+sudo crontab -e
+```
+
+The [Crontab.guru](https://crontab.guru/) webpage is a very need website which helps in selecting the cronjob periodicity.
+
+## Update the odroid
+
+To keep the odroid up-to-date you can set up an auto update once every week and save the messages to a log file. The update messages are stored in the folder `/var/log/apt`, therefore, let's create there a file for that.
+
+```bash
+cd /var/log/apt
+sudo touch periodic-update.log
+```
+
+Download the script which does the [periodic update](https://github.com/a-stark/script_collection/blob/master/odroid_xu4/periodic-update.sh) and save it in on the system.
+
+By opening the crontabs as root you can insert at the bottom the text
+
+```
+0 3 * * 3 root bash /location/of/the/script >> /var/log/apt/periodic-update.log
+```
+
+The two options like -q and -y are used for a quite and logable output (-q, will not contain any progress information) and all the questions will be confirmed with yes (-y). More informations can be found in the [apt description](https://wiki.ubuntuusers.de/apt/apt-get/#apt-get-upgrade).
+
+which will perform the update every Wednesday at 03:00 in the night.
+
+
+## Perform a system reboot
+
+From time to time, it seems that the odroid works reliably if the whole system is rebooted. By opening the crontabs as root you can insert at the bottom the text
+
+```
+0 4 * * 3 /sbin/shutdown -r now
+```
+
+which will reboot the system every Wednesday at 04:00. To obtain the log files from the last e.g. 5 reboots:
+
+```bash
+last reboot shutdown root
+```
+
 # OpenVPN configuration
 
 https://wiki.odroid.com/odroid-xu4/software/ubuntu_nas/03_nas_services#build_a_ca_certificate_authority
