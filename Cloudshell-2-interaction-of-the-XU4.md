@@ -1,0 +1,24 @@
+# Utilizing the GPIO connector
+
+A good explanation about the basics of the 12pin port can be found [in the manufacturer wiki](https://wiki.odroid.com/odroid-xu4/application_note/gpio/enhancement_12pins). You certainly have to look in the [Pin description](https://wiki.odroid.com/odroid-xu4/hardware/expansion_connectors#con_11_-_2x6_pins) to understand, which pins can be used, and how.
+
+Therefore, we need to export at first the correct GPIO port 
+
+
+# The Inter IC (I2C) protocol
+
+There is a nice [introduction video](https://www.youtube.com/watch?v=6IAkYpmA1DQ), which explains the basics of the **I**nter **I**ntegrated **C**ircuit communication (I2C) protocols. 
+
+The [12pin connector](https://wiki.odroid.com/odroid-xu4/hardware/expansion_connectors#con_11_-_2x6_pins) of the odroid xu4 has for instance two pins, which adhere the I2C communication protocol. For this, only two wires are required, one is called the `Serial Clock` (SCL) and the other `Serial Data` (SDA).
+
+## How does the protocol work?
+
+The protocol consists of a number of 8bit words and a handshake signal (ack => acknowledgement, this is a check after each received byte).
+
+All devices are signal each other by pulling **down** SDA and/or SCL line. Therefore pull-**up** resistors are required to ensure the communication make the two transmission lines _high-impedance lines_, meaning that the idle condition for each state is _high_. Both transmission lines are in an [open drain design](https://en.wikipedia.org/wiki/Open_collector). So the pull-up resistors are essentially used to control transitions from high and low states and provide flow control and [arbitration mechanisms](https://en.wikipedia.org/wiki/Arbiter_(electronics)).
+
+Typically 10k is used for 100kbps and 4k for 400kbps transmission speed.
+
+Each device connected to the I2C bus (so basically to the two connections SCL and SDA) can be a _transmitter_ or a _receiver_ and can switch roles during a bus transaction.
+
+The master device generates the clock and initiates the communication with the slave device(s).
