@@ -15,3 +15,10 @@ If you already have existing backups, move them with a file-explorer from their 
 
 Taken from here:
 https://forums.geforce.com/default/topic/917126/write-to-external-sd-restriction-in-marshmallow/
+
+# TWRP Backup
+
+Full ROM Backup (which requires root access). 
+
+Taken from:
+https://www.getdroidtips.com/backup-complete-stock-custom-rom-using-twrp-recovery/
