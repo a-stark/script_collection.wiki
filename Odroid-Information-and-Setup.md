@@ -1220,6 +1220,27 @@ Reload php7.1-fpm service.
 sudo service php7.1-fpm restart
 ```
 
+## Add more trusted domains for Nextcloud
+
+Sometimes your website can have some possible access points, i.e. it will contain subdomains, which are pointing to nextcloud (e.g. `www.your-site.com` or `your-site.com`). In order to add another trusted domain to nextcloud, open the nextcloud config file
+
+```bash
+sudo nano /var/www/html/nextcloud/config/config.php
+```
+
+and add to the array another entry `1` like:
+
+```php
+'trusted_domains' =>
+array (
+  0 => 'www.your-site.de',
+  1 => 'your-site.de',
+),
+```
+
+Replace the domain name with your name.
+
+
 ## Reference for Nextcloud
 
 - Mostly the [original Odroid guide](https://wiki.odroid.com/odroid-xu4/software/ubuntu_nas/03_nas_services#nextcloud) was used.
