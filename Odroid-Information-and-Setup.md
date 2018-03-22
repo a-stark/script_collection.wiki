@@ -873,6 +873,73 @@ Now seafile is activated for ssl usage. Test this by entering the URL in the fol
 
 https://www.ssllabs.com/ssltest/index.html .
 
+## Setup seafile start at system bootup
+
+The [seafile documentation](https://manual.seafile.com/deploy/start_seafile_at_system_bootup.html) tells:
+
+Create systemd service files with
+
+```bash
+sudo nano /etc/systemd/system/seafile.service
+```
+
+Paste the following content and save to file:
+
+```bash
+[Unit]
+Description=Seafile
+# add mysql.service or postgresql.service depending on your database to the line below
+After=network.target mysql.service
+
+[Service]
+Type=forking
+ExecStart=/home/seafile/seafile-server-latest/seafile.sh start
+ExecStop=/home/seafile/seafile-server-latest/seafile.sh stop
+RemainAfterExit=yes
+User=seafile
+Group=seafile
+
+[Install]
+WantedBy=multi-user.target
+```
+
+The seafile installation directory `/home/seafile` is used. Adjust your installation location. Here the `seafile` user is set to run the seafile scripts. 
+
+And create the service for Seahub.
+
+```bash
+sudo nano /etc/systemd/system/seahub.service
+```
+
+with the content
+
+```bash
+[Unit]
+Description=Seafile hub
+After=network.target seafile.service
+ 
+[Service]
+Type=forking
+# change start to start-fastcgi if you want to run fastcgi, however this is not recommended any more for php7.
+ExecStart=/home/seafile/seafile-server-latest/seahub.sh start
+ExecStop=/home/seafile/seafile-server-latest/seahub.sh stop
+User=seafile
+Group=seafile
+RemainAfterExit=yes
+ 
+[Install]
+WantedBy=multi-user.target
+```
+
+Then you need to reload systemd's daemons by `systemctl daemon-reload`.
+
+Now enable service start on system boot
+
+```bash
+sudo systemctl enable seafile.service
+sudo systemctl enable seahub.service
+```
+
 ## Using seafile CLi
 
 The overview of the command line interface of seafile can be found here:
