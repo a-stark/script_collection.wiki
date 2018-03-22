@@ -1296,3 +1296,30 @@ Own service for calender and contacts.
 
 https://www.datamate.org/blog/eigener-caldav-server-mit-sabredav/
 
+# Pin usage of odroid
+
+Sources to check:
+
+http://pi4j.com/pins/odroid-xu4.html
+
+https://wiki.odroid.com/odroid-xu4/application_note/gpio/enhancement_30pins
+
+https://wiki.odroid.com/odroid-xu4/application_note/gpio/enhancement_12pins
+
+https://wiki.odroid.com/odroid-xu4/hardware/expansion_connectors#con_11_-_2x6_pins
+
+https://wiki.odroid.com/odroid-xu4/hardware/hardware
+
+http://www.hardkernel.com/main/products/prdt_info.php?g_code=G149742585471
+
+https://dn.odroid.com/5422/ODROID-XU4/datasheets/Connectors/
+
+https://www.amazon.de/Pin-Power-Connector-Pitch-20-St%C3%BCck/dp/B009KTOULC/ref=sr_1_7?ie=UTF8&qid=1521717039&sr=8-7&keywords=pins+2mm+pitch+connector
+
+http://razzpisampler.oreilly.com/ch07.html
+
+http://www.raspberry-projects.com/pi/programming-in-python/i2c-programming-in-python/using-the-i2c-interface-2
+
+https://crontab.guru/#0_4_*_*_3
+
+https://help.ubuntu.com/community/AutoWeeklyUpdateHowTo
