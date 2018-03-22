@@ -1307,6 +1307,17 @@ array (
 
 Replace the domain name with your name.
 
+## Access Nextcloud via WebDAV interface
+
+The WebDAV is a very useful interface to access the data like a remote ftp file server by using the Nextcloud WebDAV interface. For windows system do the following:
+
+Open the windows file explorer, right-click on `Computer` in the sidebar and choose the option `Add a network location`. Use for the webaddress the following pattern:
+
+```
+https://<your-domain.com>/remote.php/dav/files/USERNAME
+```
+
+Replace USERNAME by the username of the nextcloud user which you are going to connect to.
 
 ## Reference for Nextcloud
 
