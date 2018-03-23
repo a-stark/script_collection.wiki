@@ -182,7 +182,13 @@ and increase the value as
 pm.max_children = 20
 ...
 ```
-which might be a good number for the odroid system.
+which might be a good number for the odroid system. Restarting the php process with
+
+```bash
+sudo systemctl restart php7.1-fpm
+```
+
+will directly activate the setting.
 
 Note, that in this example, version `7.1` of php was used. It might be possible that you have to adjust it for you.
 
@@ -1323,6 +1329,32 @@ array (
 ```
 
 Replace the domain name with your name.
+
+## Handle locked files
+
+It can happen, that the server encounters an error and [some files are locked](https://github.com/nextcloud/server/issues/8514) and cannot be removed from the server. Then the client replies something like `Server replied : Locked`. In order to remove the locks open the config file of nextcloud 
+
+```bash
+sudo nano /var/www/html/nextcloud/config/config.php
+```
+
+and add the parameter
+
+```php
+'filelocking.enabled' => false,
+```
+
+Restart the php service by
+
+```bash
+sudo systemctl restart php7.1-fpm
+```
+
+And make a force sync from the client window (right click on the error/warning). REMEMBER TO DISABLE THE LOCK AGAIN BY SETTING
+
+```php
+'filelocking.enabled' => true,
+```
 
 ## Access Nextcloud via WebDAV interface
 
