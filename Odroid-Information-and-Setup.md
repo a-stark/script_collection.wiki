@@ -169,7 +169,7 @@ date.timezone = 'Europe/Berlin'`
 ```
 It may be commented out by default.
 
-As a next step, increase the maximal available child processes from php-fpm pool. Open its config file 
+As a next step, increase [the maximal available child processes](https://myshell.co.uk/blog/2012/07/adjusting-child-processes-for-php-fpm-nginx/) from php-fpm pool. Open its config file 
 
 ```bash
 sudo nano /etc/php/7.1/fpm/pool.d/www.conf
