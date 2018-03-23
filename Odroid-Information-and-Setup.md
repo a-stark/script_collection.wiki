@@ -162,12 +162,29 @@ Once the installation is done, you should change timezone specified in a setting
 ```bash
 sudo nano /etc/php/7.1/fpm/php.ini
 ```
-Find ["date.timezone"](http://php.net/manual/de/timezones.europe.php) and change it to your location, i.e. to 
+Find ["date.timezone"](http://php.net/manual/de/timezones.europe.php), which should be under the category `[Date]` and change it to your location, i.e. to 
 
 ```php
 date.timezone = 'Europe/Berlin'`
 ```
 It may be commented out by default.
+
+As a next step, increase the maximal available child processes from php-fpm pool. Open its config file 
+
+```bash
+sudo nano /etc/php/7.1/fpm/pool.d/www.conf
+```
+
+and increase the value as
+
+```php
+...
+pm.max_children = 20
+...
+```
+which might be a good number for the odroid system.
+
+Note, that in this example, version `7.1` of php was used. It might be possible that you have to adjust it for you.
 
 ## MariaDB
 
