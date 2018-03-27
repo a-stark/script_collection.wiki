@@ -343,7 +343,9 @@ And when you access to `http://{ODROID IP}/index.php`, then it shows you the inf
 - [LEMP stack web server: Linux, NGINX, MariaDB, and PHP on the ODROID-HC1](https://magazine.odroid.com/article/lemp-stack-web-server-linux-nginx-mariadb-php-odroid-hc1/)
 - 
 
-# Install Certbot - Let's Encrypt - certificate for NGINX
+# Certbot - Let's Encrypt - certificate for NGINX
+
+## Installation of Certbot
 
 This guide is a mixture of the references [official odroid guide](https://wiki.odroid.com/odroid-xu4/software/ubuntu_nas/05_ssl), [general SSL guide](https://www.digitalocean.com/community/tutorials/how-to-create-an-ssl-certificate-on-nginx-for-ubuntu-14-04) and the [official guide from seafile](https://manual.seafile.com/deploy/https_with_nginx.html).
 
@@ -410,6 +412,32 @@ An optional company name []:Enigma
 ```
 
 With this key, nginx can communicate via an encrypted connection.
+
+## Creating a cron job
+
+In order to perform a periodic renew (here every day checking at 05:01 in the morning) of the certificate a cron job can be established. The logfolder is chosen from letsencrypt, which requires root access. Therefore the cronjob is created for the root user. Open the crontab with
+
+```bash
+sudo crontab -e
+```
+
+and paste at the end
+
+```bash
+1 5 * * * /usr/bin/certbot renew --renew-hook 'service nginx reload' >> /var/log/letsencrypt/cron-update.log
+```
+
+The file `cron-update.log` was created prior to the script by using `sudo touch cron-update.log`
+
+Alternatively, there is a small script, [periodic-letsencrypt-renew.sh](https://github.com/a-stark/script_collection/blob/master/odroid_xu4/periodic-letsencrypt-renew.sh), which uses a bit nicer log message. Then the crontab entry has to be replaced by this
+
+```bash
+1 5 * * 1 bash <path-to-directory>/periodic-letsencrypt-renew.sh >> /var/log/letsencrypt/cron-update.log
+```
+
+To reduce the overhead in logging, I reduce the renewal procedure to once a week (Monday on 05:01).
+
+
 
 ## Further references:
 
