@@ -46,3 +46,11 @@ or if you want to shut off the whole system, then use
 ```bash
 systemctl poweroff -ff
 ```
+
+# Obtain used memory from php process
+
+In [Adjusting child processes for PHP-FPM (Nginx)](https://myshell.co.uk/blog/2012/07/adjusting-child-processes-for-php-fpm-nginx/), it is described how to get the used RAM space from the php process. This method will show a use readable output
+
+```bash
+ps -eo size,pid,user,command --sort -size | awk '{ hr=$1/1024 ; printf("%13.2f Mb ",hr) } { for ( x=4 ; x<=NF ; x++ ) { printf("%s ",$x) } print "" }' | grep php-fpm
+```
