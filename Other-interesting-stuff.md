@@ -54,3 +54,9 @@ In [Adjusting child processes for PHP-FPM (Nginx)](https://myshell.co.uk/blog/20
 ```bash
 ps -eo size,pid,user,command --sort -size | awk '{ hr=$1/1024 ; printf("%13.2f Mb ",hr) } { for ( x=4 ; x<=NF ; x++ ) { printf("%s ",$x) } print "" }' | grep php-fpm
 ```
+
+# Nextcloud stuff
+
+How to set up synchronisation with nextcloud and Thunderbird:
+https://www.hagenfragen.de/linux-tipps/kontakte-synchronisieren-owncloud-nextcloud-und-thunderbird.html
+
