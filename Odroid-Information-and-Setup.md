@@ -192,6 +192,29 @@ will directly activate the setting.
 
 Note, that in this example, version `7.1` of php was used. It might be possible that you have to adjust it for you.
 
+
+In order to restart PHP-FPM automatically by detecting if children processes die within a determined period of time change the settings 
+
+```bash
+sudo nano /etc/php/7.1/fpm/php-fpm.conf
+```
+
+to
+
+```php
+emergency_restart_threshold = 5
+emergency_restart_interval = 1m
+process_control_timeout = 10s
+```
+
+Check [here](https://stackoverflow.com/questions/29111271/php5-fpm-static-dynamic-or-on-demand?utm_medium=organic&utm_source=google_rich_qa&utm_campaign=google_rich_qa) for further information.
+
+Reload it with 
+
+```bash
+sudo servixe php7.1-fpm reload
+```
+
 ## MariaDB
 
 Official (or any) PPA for MariaDB based on ARM architecture is not available for now. You should just install it from the repository which is provided from Ubuntu. Their MariaDB packages will be slowly updated.
