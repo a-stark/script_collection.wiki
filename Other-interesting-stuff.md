@@ -60,3 +60,16 @@ ps -eo size,pid,user,command --sort -size | awk '{ hr=$1/1024 ; printf("%13.2f M
 How to set up synchronisation with nextcloud and Thunderbird:
 https://www.hagenfragen.de/linux-tipps/kontakte-synchronisieren-owncloud-nextcloud-und-thunderbird.html
 
+
+# Protecting the login with fail2ban
+
+After checking out the authentification logs in `/var/log/auth.log` it showed that there are a lot of login attempts from outside. The following post is describing this issue.
+
+https://serverfault.com/questions/847892/19-000-failed-root-password-attempts-in-auth-log-in-2-days/847893
+
+To decreate the amount of logins, `fail2ban` is used. [The installtion and configuration is described here](https://ubuntu101.co.za/security/fail2ban/fail2ban-persistent-bans-ubuntu/).
+
+# Understanding log file
+
+This post helps understanding log file>
+http://www.lostsaloon.com/technology/understanding-log-files-in-linux-where-to-look-when-things-go-wrong/
