@@ -271,6 +271,25 @@ sudo mysql_secure_installation
 - remove test database and access to it (=> Yes)
 - reload privilege table (=> Yes)
 
+### Fix dying mysql service problem
+
+It can be that during the usage of the server, the amount of RAM allocated by the mysql deamon (=> mysqld) will be not enough, which may cause the mysql service to fail. [According to this post](https://www.digitalocean.com/community/questions/mysql-server-keeps-stopping-unexpectedly), decreasing the allocated RAM memory will help here. That means, open the mariadb configuration file `sudo nano /etc/mysql/conf.d/mysql.conf` and add to the section [mysqld] the following 
+
+```ini
+[mysqld]
+...
+
+innodb_buffer_pool_size = 20M
+
+```
+
+Save and restart the mysql service with `sudo service mysql restart` and check the status `sudo service mysql service`. To see whether the variable was set correctly, enter the mysql command line via `sudo mysql` and perform the request
+
+```sql
+SHOW VARIABLES LIKE 'innodb_buffer_pool_size';
+```
+
+It should give you about the number, which was earlier specfied.
 
 ## NGINX
 
