@@ -83,7 +83,7 @@ sudo fail2ban-client status ssh-ban-root
 
 
 # Further references:
-
+https://www.linode.com/docs/security/using-fail2ban-for-security/
 
 https://serverfault.com/questions/158327/fail2ban-save-banned-ips-after-restart
 
