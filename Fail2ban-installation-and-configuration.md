@@ -43,11 +43,23 @@ journalmatch = _SYSTEMD_UNIT=sshd.service + _COMM=sshd
 into it. Save it. Now we need to activate that in a local configuration. To create a local configuration perform
 
 ```bash
-
+cp /etc/fail2ban/fail2ban.conf /etc/fail2ban/fail2ban.local
 ```
 
-Note that the parent configuration file (which is the default file) should not be altered.
+Note that the parent configuration file `fail2ban.conf` (which is the default file) should not be altered.
 
+Open the local configuration file, move to the end of this file and include the text
+
+```bash
+[ssh-ban-root]
+enabled = true
+filter = ssh-ban-root
+logpath = /var/log/auth.log
+maxretry = 0
+bantime = 15770000
+# 15770000 sec = 6 months
+
+```
 
 
 # Useful script options
