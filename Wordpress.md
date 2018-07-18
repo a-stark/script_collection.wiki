@@ -1,0 +1,110 @@
+# Wordpress Installation
+
+
+# Wordpress Config
+
+## Nginx
+
+Move to the folder where nginx contains all its access handling procedures for the websites and create a new file
+
+```bash
+cd /etc/nginx/sites-available
+sudo nano wordpress
+```
+
+and paste the following content into it:
+
+
+```nginx
+server {
+    listen       80;
+    server_name  wordpress.enigma.home-webserver.de www.wordpress.enigma.home-webserver.de;
+
+
+    # redirect only to ssl side if the host is correct, otherwise return error.
+    if ($host = "wordpress.enigma.home-webserver.de"){
+         rewrite ^ https://$server_name$request_uri? redirect;
+    }
+
+    if ($host = "www.wordpress.enigma.home-webserver.de"){
+         rewrite ^ https://$server_name$request_uri? redirect;
+    }
+
+    return 403;
+
+    #rewrite ^ https://$http_host$request_uri? permanent;    # force redirect http to https
+    #rewrite ^(.*) https://$server_name permanent;
+}
+```
+
+and for the ssl connection create a file `wordpress_ssl` with the content:
+
+```nginx
+server {
+
+    listen 443 ssl;
+
+    ssl_certificate /etc/nginx/ssl/nginx_ssl.crt;        # path to your cacert.pem
+    ssl_certificate_key /etc/nginx/ssl/nginx_ssl.key;    # path to your privkey.pem
+    server_name wordpress.enigma.home-webserver.de www.wordpress.enigma.home-webserver.de;
+
+    # Although the certificate could be used for other subdomains, which will
+    # be not certified anyway, the following check prevents any acceptance of
+    # non matching subdomains otherwise stated in the servername:
+
+    set $check_flag 0; # set the check flag to true if match is successful
+
+    if ($host = "wordpress.enigma.home-webserver.de"){
+        set $check_flag 1;
+    }
+
+    if ($host = "www.wordpress.enigma.home-webserver.de"){
+        set $check_flag 1;
+    }
+
+    if ($check_flag = 0){
+        return 403;
+    }
+
+    rewrite ^ https://enigma.home-webserver.de/wordpress permanent;
+
+    root /var/www/html/wordpress/;
+
+    index index.php index.html index.htm;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Due to the fact that PHP is handled separately in Nginx,
+    # we pass these files off to the php-fpm program. This is
+    # implemented through a socket.
+
+    location ~ \.php$ {
+        fastcgi_split_path_info ^(.+\.php)(/.+)$;
+        fastcgi_pass unix:/var/run/php/php7.1-fpm.sock;
+        fastcgi_index index.php;
+        include fastcgi_params;
+    }
+
+    location /doc/ {
+        alias /usr/share/doc/;
+        autoindex on;
+        allow 127.0.0.1;
+        deny all;
+    }
+
+   # Nginx should deny access to any .htaccess or other
+   # files that begin with .ht in our directory:
+    location ~/\.ht {
+        deny all;
+    }
+}
+```
+
+By creating symbolic links in the folder `/etc/nginx/sites-enabled` to the actual configuration, you will activate the current site definition.
+
+```bash
+sudo ln -s /etc/nginx/sites-available/wordpress /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/wordpress_ssl /etc/nginx/sites-enabled/
+```
