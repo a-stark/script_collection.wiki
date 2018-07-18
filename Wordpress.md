@@ -108,3 +108,27 @@ By creating symbolic links in the folder `/etc/nginx/sites-enabled` to the actua
 sudo ln -s /etc/nginx/sites-available/wordpress /etc/nginx/sites-enabled/
 sudo ln -s /etc/nginx/sites-available/wordpress_ssl /etc/nginx/sites-enabled/
 ```
+
+Check, whether the nginx settings are valid by
+
+```bash
+sudo nginx -s reload
+```
+
+## Generate SSL certificate with lets encrypt
+
+As a last step, we need to generate the certificate with certbot, by using
+
+```bash
+sudo certbot --nginx -d wordpress.enigma.home-webserver.de -d www.wordpress.enigma.home-webserver.de
+```
+
+You will be asked two things:
+
+First if you want to redirect traffic to https. Choose [1] since we have already configured that.
+
+Second, (if needed) type in the required webaddress (i.e. webmaster@enigma.home-webserver.de but remember, this email should exist!!) and agree to the terms.
+
+Now seafile is activated for ssl usage. Test this by entering the URL in the following website:
+
+https://www.ssllabs.com/ssltest/index.html .
