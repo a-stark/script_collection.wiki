@@ -1,5 +1,8 @@
 # Wordpress Installation
 
+Wordpress was migrated from server, but wordpress installations can be found all over the web, for instance
+
+https://www.digitalocean.com/community/tutorials/how-to-install-wordpress-with-lemp-on-ubuntu-18-04
 
 # Wordpress Config
 
