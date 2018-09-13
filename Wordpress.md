@@ -43,14 +43,19 @@ and for the ssl connection create a file `wordpress_ssl` with the content:
 server {
 
     listen 443 ssl;
+    # path to your cacert.pem:
+    ssl_certificate /etc/letsencrypt/live/wordpress.enigma.home-webserver.de/fullchain.pem; # managed b$
+    # path to your privkey.pem
+    ssl_certificate_key /etc/letsencrypt/live/wordpress.enigma.home-webserver.de/privkey.pem; # managed$
 
-    ssl_certificate /etc/nginx/ssl/nginx_ssl.crt;        # path to your cacert.pem
-    ssl_certificate_key /etc/nginx/ssl/nginx_ssl.key;    # path to your privkey.pem
     server_name wordpress.enigma.home-webserver.de www.wordpress.enigma.home-webserver.de;
+
+    access_log /var/log/nginx/wordpress-access.log;
+    error_log /var/log/nginx/wordpress-error.log;
 
     # Although the certificate could be used for other subdomains, which will
     # be not certified anyway, the following check prevents any acceptance of
-    # non matching subdomains otherwise stated in the servername:
+    # non-matching subdomains otherwise stated in the server name:
 
     set $check_flag 0; # set the check flag to true if match is successful
 
@@ -66,11 +71,10 @@ server {
         return 403;
     }
 
-    rewrite ^ https://enigma.home-webserver.de/wordpress permanent;
-
-    root /var/www/html/wordpress/;
-
+    root /var/www/html/wordpress;
     index index.php index.html index.htm;
+
+    client_max_body_size 100M;
 
     location / {
         try_files $uri $uri/ /index.html;
@@ -81,9 +85,10 @@ server {
     # implemented through a socket.
 
     location ~ \.php$ {
-        fastcgi_split_path_info ^(.+\.php)(/.+)$;
+        include snippets/fastcgi-php.conf;
         fastcgi_pass unix:/var/run/php/php7.1-fpm.sock;
-        fastcgi_index index.php;
+        fastcgi_param   SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_split_path_info ^(.+\.php)(/.+)$;
         include fastcgi_params;
     }
 
@@ -96,10 +101,13 @@ server {
 
    # Nginx should deny access to any .htaccess or other
    # files that begin with .ht in our directory:
-    location ~/\.ht {
+    location ~ /\.ht {
         deny all;
     }
+
 }
+
+
 ```
 
 By creating symbolic links in the folder `/etc/nginx/sites-enabled` to the actual configuration, you will activate the current site definition.
