@@ -140,3 +140,13 @@ Second, (if needed) type in the required webaddress (i.e. webmaster@enigma.home-
 Now seafile is activated for ssl usage. Test this by entering the URL in the following website:
 
 https://www.ssllabs.com/ssltest/index.html .
+
+
+## Permissions for Wordpress folder
+
+It has to be made sure that the `www-data` user, which operates the webserver, has access to the wordpress data and is actually the owner of this folder. Hence, perform
+
+```bash
+sudo chown -R www-data:www-data /var/www/html/wordpress
+sudo chmod -R 755 /var/www/html/wordpress
+```
