@@ -180,6 +180,9 @@ and increase the value as
 ```php
 ...
 pm.max_children = 20
+pm.start_servers = 15
+pm.min_spare_servers = 10
+pm.max_spare_servers = 25
 ...
 ```
 which might be a good number for the odroid system. Restarting the php process with
