@@ -389,6 +389,16 @@ https://<your-domain.com>/remote.php/dav/files/USERNAME
 
 Replace USERNAME by the username of the nextcloud user which you are going to connect to.
 
+## Update Nextcloud
+
+In case an error occured with the updater in the web interface, just perform the manual update with the command line interface tool. If it is not known to your system, then the absolute path has to be used:
+
+'''bash
+sudo -u www-data php /var/www/html/nextcloud/occ upgrade
+'''
+
+This has fixed at least my issues.
+
 ## Reference for Nextcloud
 
 - Mostly the [original Odroid guide](https://wiki.odroid.com/odroid-xu4/software/ubuntu_nas/03_nas_services#nextcloud) was used.
