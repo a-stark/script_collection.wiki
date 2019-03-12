@@ -405,3 +405,19 @@ This has fixed at least my issues.
 - The official website gives also some good ideas about [nginx configurations](https://docs.nextcloud.com/server/13/admin_manual/installation/nginx.html).
 - for the ssl certificate creation, [this guide was used](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-14-04).
 - [This detailed nextcloud installation guide](https://decatec.de/home-server/nextcloud-auf-ubuntu-server-mit-nginx-mariadb-php-lets-encrypt-redis-und-fail2ban/) explains the whole installation process (in german).
+
+## Check log file setting 
+
+In nextcloud, you can use the command line tool occ to obtain the current log file configuration:
+
+'''
+sudo -u www-data php occ log:file
+'''
+
+note that either occ has to be registered in the system or you have to move to the nextcloud installation folder, e.g. to `cd /var/www/html/nextcloud` to perform the command.
+
+To change rotation size of log file set
+
+'''
+sudo -u www-data php occ log:file --rotate-size=50M
+'''
