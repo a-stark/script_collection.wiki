@@ -421,3 +421,15 @@ To change rotation size of log file set
 ```
 sudo -u www-data php occ log:file --rotate-size=50M
 ```
+
+## Fix download limitation
+
+Due to the problem, that you might run nextcloud on a 32bit system, some specific errors might occur, is you try to download a file larger than 2GB. To fix this open the Streamer.php file `sudo nano /var/www/html/nextcloud/lib/private/Streamer.php`
+
+and change in the line
+
+```php
+46 	public function __construct(IRequest $request, int $size, int $numberOfFiles){ 
+```
+
+`int $size` to `$size`. This should do the job. The github link to this line can be found [here](https://github.com/nextcloud/server/blob/2e36069e24406455ad3f3998aa25e2a949d1402a/lib/private/Streamer.php#L46).
