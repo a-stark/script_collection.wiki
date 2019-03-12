@@ -393,9 +393,9 @@ Replace USERNAME by the username of the nextcloud user which you are going to co
 
 In case an error occured with the updater in the web interface, just perform the manual update with the command line interface tool. If it is not known to your system, then the absolute path has to be used:
 
-'''bash
+```bash
 sudo -u www-data php /var/www/html/nextcloud/occ upgrade
-'''
+```
 
 This has fixed at least my issues.
 
@@ -410,14 +410,14 @@ This has fixed at least my issues.
 
 In nextcloud, you can use the command line tool occ to obtain the current log file configuration:
 
-'''
+```
 sudo -u www-data php occ log:file
-'''
+```
 
 note that either occ has to be registered in the system or you have to move to the nextcloud installation folder, e.g. to `cd /var/www/html/nextcloud` to perform the command.
 
 To change rotation size of log file set
 
-'''
+```
 sudo -u www-data php occ log:file --rotate-size=50M
-'''
+```
