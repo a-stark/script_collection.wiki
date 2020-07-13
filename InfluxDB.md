@@ -84,13 +84,7 @@ echo $INFLUXDB_CONFIG_PATH
 influxd
 InfluxDB first checks for the -config option and then for the environment variable.
 
-See the Configuration documentation for more information.
-
-## Create a user for influxDB service
-
-We 
-
-
+See the Configuration documentation for more information
 
 ## Installation of Python bindings
 
