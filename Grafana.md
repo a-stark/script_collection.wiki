@@ -64,7 +64,9 @@ You can add a present database to grafana directly in the user interface of the 
 
 By assuming that your influxDB database is called `home` and the user `grafana` is the user with the appropriated privileges, we can set up the `localhost` being the URL of the request (equivalent to 127.0.0.1). Influx service uses the default port 8086 to communicate the results. The whole setup look the like this
 
- ![](https://simonhearne.com/images/grafana1.png)
+![](https://simonhearne.com/images/grafana1.png)
+
+
 
 ![](https://simonhearne.com/images/grafana2.png)
 
