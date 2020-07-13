@@ -89,7 +89,7 @@ Search for the `[auth.anonymous]` section in the configuration file
 #################################### Anonymous Auth ##########################
 [auth.anonymous]
 # enable anonymous access
-enabled = true
+enabled = false
 
 # specify organization name that should be used for unauthenticated users
 org_name = Main Org.
@@ -105,6 +105,36 @@ sudo service grafana-server status
 ```
 
 Revert changes if an error occurs.
+
+### Disable new user registrations
+
+The account that you created when you first launched your server will be used as an administrator account for your server. However, in order to prevent unallowed access, you may want to disable user registration. Natively, user registration is available at http://localhost:3000/signup
+
+To disable user registration, head back to your configuration file
+
+```bash
+sudo nano /etc/grafana/grafana.ini
+```
+and perform the following changes to the section.
+
+```bash
+[users]
+# disable user signup / registration
+;allow_sign_up = false
+
+# Allow non admin users to create organizations
+;allow_org_create = true
+
+# Set to true to automatically assign new users to the default organization (id 1)
+;auto_assign_org = true
+```
+
+Restart and check the grafana service:
+
+```bash
+sudo service grafana-server restart
+sudo service grafana-server status
+```
 
 
 # References
