@@ -12,14 +12,13 @@ sudo apt-get update && sudo apt-get upgrade
 Add the correct packages to obtain grafana via apt. Add the gpg key to install signed packages:
 
 ```bash
-sudo wget -q -O - https://packages.grafana.com/gpg.key | apt-key add -
+sudo wget -q -O - https://packages.grafana.com/gpg.key | sudo apt-key add -
 
 ```
 and add this repo for the stable releases:
 
 ```bash
 echo "deb https://packages.grafana.com/oss/deb stable main" | sudo tee -a /etc/apt/sources.list.d/grafana.list 
-
 ```
 
 Make sure that your GPG key was correctly added to your key repository, enter `sudo apt-key list` to obtain 
