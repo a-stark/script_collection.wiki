@@ -108,12 +108,6 @@ sudo echo none > /sys/class/leds/blue\:heartbeat/trigger
 exit
 ```
 
-Turn on:
-```bash
-sudo su
-echo default-on > /sys/class/leds/blue\:heartbeat/trigger
-exit
-```
 
 Hearbeat (original state):
 ```bash
