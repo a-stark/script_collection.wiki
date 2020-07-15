@@ -73,3 +73,45 @@ To decreate the amount of logins, `fail2ban` is used. [The installtion and confi
 
 This post helps understanding log file>
 http://www.lostsaloon.com/technology/understanding-log-files-in-linux-where-to-look-when-things-go-wrong/
+
+# Switch On/Off LCD screen
+
+Save the following script 
+
+```bash
+#!/bin/bash
+echo 0 > /sys/class/backlight/*/bl_power
+```
+to `lcd_on.sh` and 
+
+```bash
+#!/bin/bash
+echo 1 > /sys/class/backlight/*/bl_power
+```
+to `lcd_off.sh`.
+
+Then run `sudo crontab -e` to enter in the cronjobs
+
+```
+0 7 * * * bash /path/to/lcd_on.sh # switch LCD on at 7:00
+0 0 * * * bash /path/to/lsd_off.sh # switch LCD off at 0:00
+```
+
+# Modify the heartbeat
+
+To alter the behavior of the blue LED, which represents the heardbeat of the ordroid, you can use the following commands.
+
+Turn off:
+```bash
+sudo echo none > /sys/class/leds/blue\:heartbeat/trigger
+```
+
+Turn on:
+```bash
+sudo echo deafult-on > /sys/class/leds/blue\:heartbeat/trigger
+```
+
+Hearbeat (original state):
+```bash
+sudo echo heartbeat > /sys/class/leds/blue\:heartbeat/trigger
+```
