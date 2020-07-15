@@ -108,7 +108,7 @@ sudo echo none > /sys/class/leds/blue\:heartbeat/trigger
 
 Turn on:
 ```bash
-sudo echo deafult-on > /sys/class/leds/blue\:heartbeat/trigger
+sudo echo default-on > /sys/class/leds/blue\:heartbeat/trigger
 ```
 
 Hearbeat (original state):
