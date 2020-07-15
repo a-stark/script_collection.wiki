@@ -103,15 +103,21 @@ To alter the behavior of the blue LED, which represents the heardbeat of the ord
 
 Turn off:
 ```bash
+sudo su
 sudo echo none > /sys/class/leds/blue\:heartbeat/trigger
+exit
 ```
 
 Turn on:
 ```bash
-sudo echo default-on > /sys/class/leds/blue\:heartbeat/trigger
+sudo su
+echo default-on > /sys/class/leds/blue\:heartbeat/trigger
+exit
 ```
 
 Hearbeat (original state):
 ```bash
+sudo su
 sudo echo heartbeat > /sys/class/leds/blue\:heartbeat/trigger
+exit
 ```
