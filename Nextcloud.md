@@ -168,7 +168,7 @@ server {
     location ^~ / {
 
         # set max upload size
-        client_max_body_size 512M;
+        client_max_body_size 4G;
         fastcgi_buffers 64 4K;
 
         # Enable gzip but do not remove ETag headers
@@ -323,12 +323,6 @@ opcache.interned_strings_buffer=8
 opcache.max_accelerated_files=10000
 opcache.revalidate_freq=1
 opcache.save_comments=1
-
-# Further down, search for this entry to increase maximal upload size
-upload_max_filesize = 20G
-
-# Further down, search for this entry to increase the post size
-post_max_size = 20G
 ```
 
 Reload php7.1-fpm service.
@@ -336,6 +330,10 @@ Reload php7.1-fpm service.
 ```bash
 sudo service php7.1-fpm restart
 ```
+## Set maximal upload size
+
+The maximal upload size is set locally in the nginx config file, with the parameter `client_max_body_size 4G;`, see the file above.
+
 
 ## Add more trusted domains for Nextcloud
 
