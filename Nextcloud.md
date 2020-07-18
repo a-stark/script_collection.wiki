@@ -323,6 +323,12 @@ opcache.interned_strings_buffer=8
 opcache.max_accelerated_files=10000
 opcache.revalidate_freq=1
 opcache.save_comments=1
+
+# Further down, search for this entry to increase maximal upload size
+upload_max_filesize = 20G
+
+# Further down, search for this entry to increase the post size
+post_max_size = 20G
 ```
 
 Reload php7.1-fpm service.
