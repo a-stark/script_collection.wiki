@@ -32,10 +32,11 @@ Make sure that the `apt-transport-https` package is installed as it is required 
 sudo apt-get install apt-transport-https ca-certificates
 ```
 
-Then, install InfluxDB
+Then, install InfluxDB and register it being started at the boot up
 
 ```bash
 sudo apt-get update && sudo apt-get install influxdb
+sudo systemctl unmask influxdb.service
 ```
 and start the service
 
