@@ -11,11 +11,18 @@ In addition to the ports above, InfluxDB also offers multiple plugins that may r
 
 ## Installation of InfluxDB
 
-Add the InfluxData repository with the following commands:
+Add the InfluxData repository with the following commands (for an ubuntu user):
 
 ```bash
 wget -qO- https://repos.influxdata.com/influxdb.key | sudo apt-key add -
 source /etc/lsb-release
+echo "deb https://repos.influxdata.com/${DISTRIB_ID,,} ${DISTRIB_CODENAME} stable" | sudo tee /etc/apt/sources.list.d/influxdb.list
+```
+For a debian user, we utilize
+
+```bash
+wget -qO- https://repos.influxdata.com/influxdb.key | sudo apt-key add -
+source /etc/os-release
 echo "deb https://repos.influxdata.com/${DISTRIB_ID,,} ${DISTRIB_CODENAME} stable" | sudo tee /etc/apt/sources.list.d/influxdb.list
 ```
 
