@@ -56,6 +56,11 @@ Configure now the grafana service to start at boot
 ```bash
 sudo update-rc.d grafana-server defaults
 ```
+sometimes, you have to apply to other command to register it in the system control:
+
+```bash
+sudo systemctl enable grafana-server
+```
 
 ## Add Database to Grafana
 
