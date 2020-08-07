@@ -15,4 +15,10 @@ Table of content
    Installation and configuration
 7. [InfluxDB](https://github.com/a-stark/script_collection/wiki/InfluxDB)
    Installation and configuration of the time series optimized database
-
+8. [MariaDB](https://github.com/a-stark/script_collection/wiki/MariaDB-usage)
+9. [Nano Editor](https://github.com/a-stark/script_collection/wiki/Nano-Editor-Configuration)
+10. [Nextcloud](https://github.com/a-stark/script_collection/wiki/Nextcloud)
+11. [Odroid General Information and Installation](https://github.com/a-stark/script_collection/wiki/Odroid-Information-and-Setup)
+12. [Interesting Stuff](https://github.com/a-stark/script_collection/wiki/Other-interesting-stuff)
+13. [PHPMyAdmin](https://github.com/a-stark/script_collection/wiki/PhpMyAdmin)
+14. [Wordpress](https://github.com/a-stark/script_collection/wiki/Wordpress)
