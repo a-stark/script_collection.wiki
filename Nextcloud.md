@@ -437,3 +437,15 @@ and change in the line
 ```
 
 `int $size` to `$size`. This should do the job. The github link to this line can be found [here](https://github.com/nextcloud/server/blob/2e36069e24406455ad3f3998aa25e2a949d1402a/lib/private/Streamer.php#L46).
+
+## Remove Signup link on the shared link sides
+
+To remove the 'Sign up for a Nextcloud account' on the official nextcloud site, perform
+
+```bash
+sudo -u www-data php /var/www/html/nextcloud/occ config:system:set --type=bool --value=false simpleSignUpLink.shown
+
+```
+
+
+
