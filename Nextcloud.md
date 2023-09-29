@@ -244,6 +244,10 @@ server {
 }
 ```
 
+UPDATE [29.09.2023]:
+Use the symbolic link to the php socket, to avoid the adaptation of the newest version of the php version, i.e. instead of using the specific version of the php socket `php7.3-fpm.sock` use the generic one `php-fpm.sock`, which will point to the latest installed php version.
+
+
 By creating symbolic links in the folder `/etc/nginx/sites-enabled` to the actual configuration, you will activate the current site definition.
 
 ```bash
