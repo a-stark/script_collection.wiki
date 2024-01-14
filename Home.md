@@ -22,3 +22,4 @@ Table of content
 12. [Interesting Stuff](https://github.com/a-stark/script_collection/wiki/Other-interesting-stuff)
 13. [PHPMyAdmin](https://github.com/a-stark/script_collection/wiki/PhpMyAdmin)
 14. [Wordpress](https://github.com/a-stark/script_collection/wiki/Wordpress)
+15. [DDClient](https://github.com/a-stark/script_collection/wiki/Dynamic-DNS-client)
