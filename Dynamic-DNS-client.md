@@ -1,4 +1,4 @@
-# Setting up DDclient
+# Setting up DDClient
 
 If the server should communicate the updated IP by itself to the DNS service, then you have to configure this. For this purpose, we are going to use ddclient and configure it for the Strato service domain:
 
