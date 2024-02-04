@@ -50,7 +50,7 @@ sudo apt update
 
 and get then the right php version:
 ```bash
-sudo apt-get install php8.2 php8.2-common php8.2-xml php8.2-cli php8.2-opcache php8.2-readline
+sudo apt-get install php8.2 php8.2-common php8.2-xml php8.2-cli php8.2-opcache php8.2-readline php8.2-fpm
 ```
 
 Now you can list all available php versions and choose the one, which you would like to active:
