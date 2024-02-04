@@ -40,6 +40,26 @@ Install at first necessary PHP related modules.
 sudo apt install php7.1-gd php7.1-json php7.1-mysql php7.1-curl php7.1-mbstring php7.1-intl php7.1-mcrypt php-imagick php7.1-xml php7.1-zip php7.1-apcu
 ```
 
+For a newer version of php (update 04.02.2024), make at first sure that you are obtaining the modules from the correct repo (also add the nginx config to it):
+
+```bash
+sudo add-apt-repository ppa:ondrej/php
+sudo add-apt-repository ppa:ondrej/nginx
+sudo apt update
+```
+
+and get then the right php version:
+```bash
+sudo apt-get install php8.2 php8.2-common php8.2-xml php8.2-cli php8.2-opcache php8.2-readline
+```
+
+Now you can list all available php versions and choose the one, which you would like to active:
+
+```bash
+sudo update-alternatives --config php
+```
+
+
 Move to the default folder from `www-data` and download latest version of [NextCloud](https://nextcloud.com/install/#instructions-server) and replace the URL accordingly):
 
 ```bash
