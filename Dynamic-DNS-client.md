@@ -35,11 +35,20 @@ Most likely, the `ssl` option is not activated, correct this so that the config 
 #
 # Used protocol at Strato
 protocol=dyndns2
-# choose to use the UO from the web because at AWS you are in a local subnet.
-#use=web
+
+# choose to obtain the IP address from the web
+use=web, web=dynamicdns.park-your-domain.com/getip
+#, web-skip=‘IP Address’
+
 # Communication to Strato should be secured.
 ssl=yes
-use=if, if=eth0
+
+# use a provider to obtain ipv6 via a script:
+#use=cmd, cmd='curl -k -s http://checkip6.spdyn.de'
+
+# use the local interface to determine the IP
+#use=if, if=eth0
+
 # Server URL to Strato service
 server=dyndns.strato.com/nic/update
 # Login should be the domain name at Strato
@@ -48,6 +57,8 @@ login=starkcloud.de
 password='<Your-Strato-DynDNS-Password>'
 # Domain it is all about
 starkcloud.de
+
+
 
 ```
 
